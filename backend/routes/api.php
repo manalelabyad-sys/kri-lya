@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ItemController;
 use App\Http\Controllers\Api\ProfileController;
+use App\Http\Controllers\Api\RentalRequestController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -12,6 +13,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 | US1 – inscription, US2 – connexion / profil.
 | US3/US4/US5 – annonces (CRUD + recherche et filtres).
+| US6/US7/US8 – demandes de location, prix estimatif, statuts.
 */
 
 Route::post('/register', [AuthController::class, 'register']);
@@ -20,6 +22,7 @@ Route::post('/login', [AuthController::class, 'login']);
 // Annonces : consultation publique (visiteur non inscrit inclus).
 Route::get('/items', [ItemController::class, 'index']);
 Route::get('/items/{item}', [ItemController::class, 'show'])->whereNumber('item');
+Route::get('/items/{item}/estimate', [RentalRequestController::class, 'estimate'])->whereNumber('item');
 Route::get('/categories', [CategoryController::class, 'index']);
 
 Route::middleware('auth:sanctum')->group(function () {
@@ -33,4 +36,15 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/items', [ItemController::class, 'store']);
     Route::patch('/items/{item}', [ItemController::class, 'update'])->whereNumber('item');
     Route::delete('/items/{item}', [ItemController::class, 'destroy'])->whereNumber('item');
+
+    // US6 – envoi d'une demande (RG2, RG3, RG4).
+    Route::post('/items/{item}/requests', [RentalRequestController::class, 'store'])->whereNumber('item');
+
+    // US7 / US8 – tableau de bord et suivi des demandes.
+    Route::get('/requests', [RentalRequestController::class, 'index']);
+    Route::get('/requests/{rental}', [RentalRequestController::class, 'show'])->whereNumber('rental');
+    Route::patch('/requests/{rental}/accept', [RentalRequestController::class, 'accept'])->whereNumber('rental');
+    Route::patch('/requests/{rental}/refuse', [RentalRequestController::class, 'refuse'])->whereNumber('rental');
+    Route::patch('/requests/{rental}/cancel', [RentalRequestController::class, 'cancel'])->whereNumber('rental');
+    Route::patch('/requests/{rental}/complete', [RentalRequestController::class, 'complete'])->whereNumber('rental');
 });
