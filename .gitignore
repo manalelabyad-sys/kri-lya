@@ -1,0 +1,36 @@
+# -----------------------------------------------
+# Kri Liya — .gitignore racine
+# ENF4 : aucun secret ne doit jamais être commité
+# -----------------------------------------------
+
+# Dépendances
+/backend/vendor/
+/frontend/node_modules/
+
+# Secrets (jamais dans le dépôt !)
+/backend/.env
+/backend/.env.backup
+/backend/.env.production
+/backend/auth.json
+
+# Fichiers générés
+/frontend/dist/
+/backend/storage/*.key
+/backend/storage/logs/*.log
+/backend/storage/pail
+/backend/public/build
+/backend/public/hot
+/backend/public/storage
+/backend/.phpunit.result.cache
+/backend/.phpunit.cache/
+
+# Éditeurs / OS
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+.vs/*
+*.log
+
+# Dossiers temporaires
+/tmp/

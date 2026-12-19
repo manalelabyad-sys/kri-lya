@@ -1,0 +1,2072 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kri Liya — Location d'objets entre particuliers au Maroc</title>
+<meta name="description" content="Kri Liya : loue et prête des objets près de chez toi, entre particuliers, au Maroc. Sans paiement en ligne, avec une remise documentée.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   KRI LIYA — "Atlas Glow" · mockup autonome
+   ============================================================ */
+:root{
+  --ink:#0B1020;
+  --indigo-900:#312E81;
+  --indigo-600:#4F46E5;
+  --violet-500:#7C3AED;
+  --amber-500:#F59E0B;
+  --amber-300:#FCD34D;
+  --teal-500:#14B8A6;
+  --rose-500:#F43F5E;
+  --surface:#FFFBF5;
+  --surface-2:#FFFFFF;
+  --muted:#64748B;
+  --line:rgba(11,16,32,.10);
+  --grad-brand:linear-gradient(120deg,var(--indigo-600) 0%,var(--violet-500) 55%,var(--amber-500) 130%);
+  --grad-amber:linear-gradient(120deg,#F59E0B,#FCD34D);
+  --r-card:22px;
+  --r-btn:15px;
+  --sh-1:0 1px 2px rgba(11,16,32,.05),0 8px 24px -12px rgba(11,16,32,.18);
+  --sh-2:0 2px 6px rgba(11,16,32,.06),0 24px 48px -24px rgba(49,46,129,.35);
+  --sh-3:0 30px 70px -28px rgba(49,46,129,.45);
+  --font-d:"Sora","Space Grotesk",system-ui,sans-serif;
+  --font-b:"Inter",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--surface);color:var(--ink);
+  font-family:var(--font-b);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-family:var(--font-d);letter-spacing:-.03em;line-height:1.08;margin:0;font-weight:700}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber-500);outline-offset:3px;border-radius:6px}
+::selection{background:var(--amber-300);color:var(--ink)}
+
+.container{width:min(1200px,92vw);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* grain overlay ------------------------------------------------ */
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E");
+}
+
+/* ============================ BUTTONS ======================== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  padding:.78rem 1.35rem;border-radius:var(--r-btn);border:1px solid transparent;
+  font-weight:600;font-size:.95rem;cursor:pointer;position:relative;overflow:hidden;
+  transition:transform .25s cubic-bezier(.2,.8,.3,1),box-shadow .25s,background .25s,color .25s,border-color .25s;
+  white-space:nowrap;
+}
+.btn:active{transform:translateY(1px) scale(.99)}
+.btn-primary{background:var(--grad-brand);color:#fff;box-shadow:0 10px 24px -12px rgba(79,70,229,.85)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 34px -14px rgba(79,70,229,.85)}
+.btn-amber{background:var(--grad-amber);color:#3B2405;box-shadow:0 10px 24px -12px rgba(245,158,11,.9)}
+.btn-amber:hover{transform:translateY(-3px);box-shadow:0 18px 34px -14px rgba(245,158,11,.9)}
+.btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.35);color:#fff;backdrop-filter:blur(8px)}
+.btn-ghost:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.btn-outline{background:var(--surface-2);border-color:var(--line);color:var(--ink);box-shadow:var(--sh-1)}
+.btn-outline:hover{border-color:var(--indigo-600);color:var(--indigo-600);transform:translateY(-2px)}
+.btn-teal{background:var(--teal-500);color:#04312C;box-shadow:0 8px 20px -12px rgba(20,184,166,.9)}
+.btn-teal:hover{transform:translateY(-2px);box-shadow:0 14px 26px -12px rgba(20,184,166,.9)}
+.btn-sm{padding:.5rem .95rem;font-size:.85rem;border-radius:12px}
+.btn-block{width:100%}
+
+/* pills -------------------------------------------------------- */
+.pill{
+  display:inline-flex;align-items:center;gap:.45rem;padding:.3rem .75rem;border-radius:999px;
+  font-size:.75rem;font-weight:600;letter-spacing:.01em;
+}
+.pill-teal{background:rgba(20,184,166,.14);color:#0B6B61}
+.pill-amber{background:rgba(245,158,11,.16);color:#9A5B04}
+.pill-rose{background:rgba(244,63,94,.14);color:#BE123C}
+.pill-slate{background:rgba(100,116,139,.16);color:#475569}
+.pill-indigo{background:rgba(79,70,229,.13);color:#3730A3}
+.pill-litige{background:rgba(244,63,94,.16);color:#BE123C}
+.pill-litige .dot{width:7px;height:7px;border-radius:50%;background:var(--rose-500);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(244,63,94,.55)}50%{box-shadow:0 0 0 6px rgba(244,63,94,0)}}
+
+/* ============================ NAVBAR ========================= */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  transition:background .35s,box-shadow .35s,backdrop-filter .35s;
+  padding:.85rem 0;
+}
+.nav.scrolled{background:rgba(255,251,245,.82);backdrop-filter:blur(16px) saturate(1.3);box-shadow:0 1px 0 var(--line),0 12px 30px -24px rgba(11,16,32,.5)}
+.nav-inner{display:flex;align-items:center;gap:1.6rem}
+.logo{display:flex;align-items:center;gap:.6rem;font-family:var(--font-d);font-weight:800;font-size:1.35rem;letter-spacing:-.04em}
+.logo-mark{
+  width:38px;height:38px;border-radius:12px;background:var(--grad-brand);
+  display:grid;place-items:center;box-shadow:0 8px 18px -10px rgba(79,70,229,.9);
+  transition:transform .4s cubic-bezier(.3,1.6,.5,1);
+}
+.logo:hover .logo-mark{transform:rotate(-12deg) scale(1.06)}
+.logo .kri{color:var(--indigo-600)}
+.logo .liya{color:var(--amber-500)}
+.nav.on-dark .logo .kri{color:#fff}
+.nav:not(.scrolled):not(.on-dark) .logo .kri{color:var(--indigo-600)}
+.nav-links{display:flex;align-items:center;gap:.35rem;margin-left:.5rem}
+.nav-links a{
+  padding:.5rem .85rem;border-radius:10px;font-size:.94rem;font-weight:500;color:#2A3050;
+  transition:background .2s,color .2s;position:relative;
+}
+.nav-links a:hover{background:rgba(79,70,229,.09);color:var(--indigo-600)}
+.nav-links a.active{color:var(--indigo-600);font-weight:600}
+.nav-links a.active::after{content:"";position:absolute;left:.85rem;right:.85rem;bottom:.22rem;height:2px;border-radius:2px;background:var(--grad-amber)}
+.nav.on-dark .nav-links a{color:rgba(255,255,255,.86)}
+.nav.on-dark .nav-links a:hover{background:rgba(255,255,255,.14);color:#fff}
+.nav.on-dark .nav-links a.active{color:#fff}
+.nav-cta{margin-left:auto;display:flex;align-items:center;gap:.6rem}
+.nav-ghost{
+  padding:.6rem 1.05rem;border-radius:12px;font-weight:600;font-size:.92rem;cursor:pointer;
+  background:transparent;border:1px solid var(--line);transition:.25s;
+}
+.nav-ghost:hover{border-color:var(--indigo-600);color:var(--indigo-600);background:rgba(79,70,229,.06)}
+.nav.on-dark .nav-ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.nav.on-dark .nav-ghost:hover{background:rgba(255,255,255,.16);color:#fff;border-color:#fff}
+.burger{display:none;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);cursor:pointer;place-items:center}
+.nav.scrolled .burger{background:var(--surface-2);border-color:var(--line)}
+.burger span{display:block;width:18px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:.3s;color:var(--ink)}
+.nav:not(.scrolled) .burger span{color:#fff}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;border-radius:2px;transition:.3s}
+.burger span::before{top:-6px}.burger span::after{top:6px}
+
+/* mobile menu --------------------------------------------------- */
+.mobile-menu{
+  position:fixed;inset:0 0 0 auto;width:min(340px,86vw);z-index:70;background:var(--surface);
+  transform:translateX(105%);transition:transform .4s cubic-bezier(.4,0,.2,1);
+  padding:1.4rem;display:flex;flex-direction:column;gap:.4rem;box-shadow:-30px 0 60px -30px rgba(11,16,32,.6);
+}
+.mobile-menu.open{transform:none}
+.mobile-menu a{padding:.85rem .8rem;border-radius:12px;font-weight:600;font-family:var(--font-d);font-size:1.05rem}
+.mobile-menu a:hover{background:rgba(79,70,229,.08);color:var(--indigo-600)}
+.mm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem}
+.mm-close{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:1.2rem;line-height:1}
+.scrim{position:fixed;inset:0;background:rgba(11,16,32,.5);backdrop-filter:blur(3px);z-index:65;opacity:0;pointer-events:none;transition:opacity .35s}
+.scrim.show{opacity:1;pointer-events:auto}
+
+/* ==================== GRADIENT MESH (signature) =============== */
+.mesh{position:absolute;inset:0;overflow:hidden;background:
+  radial-gradient(120% 90% at 12% 0%,#3A34A8 0%,transparent 55%),
+  radial-gradient(110% 80% at 88% 12%,#7C3AED 0%,transparent 52%),
+  radial-gradient(120% 95% at 70% 100%,#F59E0B 0%,transparent 55%),
+  linear-gradient(160deg,#312E81 0%,#241F6B 45%,#1B1750 100%);
+}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;will-change:transform}
+.b1{width:46vw;height:46vw;background:radial-gradient(circle at 30% 30%,#6366F1,transparent 70%);top:-12%;left:-8%;animation:drift1 22s ease-in-out infinite alternate}
+.b2{width:40vw;height:40vw;background:radial-gradient(circle at 60% 40%,#A855F7,transparent 70%);top:8%;right:-10%;animation:drift2 26s ease-in-out infinite alternate}
+.b3{width:44vw;height:44vw;background:radial-gradient(circle at 50% 50%,#FBBF24,transparent 68%);bottom:-22%;right:12%;opacity:.6;animation:drift3 24s ease-in-out infinite alternate}
+.b4{width:30vw;height:30vw;background:radial-gradient(circle at 50% 50%,#F43F5E,transparent 70%);bottom:-10%;left:18%;opacity:.35;animation:drift2 30s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate3d(9%,12%,0) scale(1.15)}}
+@keyframes drift2{to{transform:translate3d(-11%,9%,0) scale(1.1)}}
+@keyframes drift3{to{transform:translate3d(7%,-14%,0) scale(1.18)}}
+.mesh-grain{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");mix-blend-mode:overlay;opacity:.6}
+
+/* ============================ PAGES ========================== */
+.page{display:none}
+.page.active{display:block}
+.section{padding:5.5rem 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin-bottom:2.6rem;flex-wrap:wrap}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:.16em;color:var(--indigo-600);
+}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--grad-amber);border-radius:2px}
+.h-sec{font-size:clamp(1.9rem,3.4vw,2.9rem);margin:.7rem 0 0}
+.sec-sub{color:var(--muted);max-width:52ch;margin-top:.7rem}
+
+/* ============================ HERO =========================== */
+.hero{position:relative;min-height:88vh;padding:9.5rem 0 5rem;overflow:hidden;color:#fff}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.eyebrow-pill{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.45rem 1rem;border-radius:999px;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);
+  font-size:.82rem;font-weight:600;backdrop-filter:blur(10px);
+}
+.hero h1{
+  font-size:clamp(3rem,7vw,5rem);font-weight:800;line-height:1.02;margin:1.4rem 0 0;
+  text-shadow:0 6px 40px rgba(11,16,32,.35);
+}
+.hero h1 .em{
+  background:linear-gradient(100deg,#FCD34D,#F59E0B 60%,#F43F5E 130%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-sub{margin-top:1.2rem;font-size:1.08rem;line-height:1.65;color:rgba(255,255,255,.85);max-width:54ch}
+.hero-sub strong{color:#fff;font-weight:600}
+
+/* search bar --------------------------------------------------- */
+.searchbar{
+  margin-top:2.2rem;display:flex;align-items:center;gap:.5rem;padding:.55rem;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+  border-radius:20px;backdrop-filter:blur(18px);box-shadow:0 30px 60px -30px rgba(11,16,32,.8);
+  flex-wrap:wrap;
+}
+.searchbar.compact{margin-top:0;background:rgba(255,255,255,.16)}
+.sb-field{display:flex;align-items:center;gap:.5rem;padding:.55rem .7rem;flex:1 1 118px;min-width:0}
+.sb-field + .sb-field{border-left:1px solid rgba(255,255,255,.25)}
+.sb-field input,.sb-field select{
+  background:transparent;border:0;color:#fff;width:100%;min-width:0;font-size:.9rem;font-weight:500;
+}
+.sb-field input::placeholder{color:rgba(255,255,255,.72)}
+.sb-field select option{color:var(--ink);background:#fff}
+.sb-field svg{flex:none;opacity:.85}
+.sb-field input:focus,.sb-field select:focus{outline:none}
+.sb-field:focus-within{background:rgba(255,255,255,.12);border-radius:14px}
+.searchbar .btn-amber{flex:none;padding:.85rem 1.15rem;font-size:.9rem}
+
+/* trust stats --------------------------------------------------- */
+.trust{display:flex;gap:2.2rem;margin-top:2rem;flex-wrap:wrap}
+.trust-item{display:flex;flex-direction:column}
+.trust-num{font-family:var(--font-d);font-weight:800;font-size:1.6rem;letter-spacing:-.03em;color:#FCD34D}
+.trust-lbl{font-size:.83rem;color:rgba(255,255,255,.78)}
+
+/* floating object cards ---------------------------------------- */
+.floaters{position:relative;height:540px}
+.floater{
+  position:absolute;width:250px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.32);
+  border-radius:22px;padding:.7rem;backdrop-filter:blur(20px);box-shadow:0 40px 70px -35px rgba(11,16,32,.9);
+  transition:transform .45s cubic-bezier(.2,.9,.3,1.4);
+}
+.floater:hover{transform:translateY(-10px) rotate(0deg) scale(1.03)!important;z-index:5}
+.floater img{border-radius:16px;height:170px;width:100%;object-fit:cover}
+.floater .fl-meta{display:flex;justify-content:space-between;align-items:center;padding:.65rem .35rem .3rem;gap:.5rem}
+.floater .fl-title{font-family:var(--font-d);font-weight:700;font-size:.92rem;color:#fff;letter-spacing:-.02em}
+.floater .fl-city{font-size:.75rem;color:rgba(255,255,255,.75)}
+.price-pill{
+  font-family:var(--font-d);font-weight:800;font-size:.85rem;color:#3B2405;
+  background:var(--grad-amber);padding:.35rem .7rem;border-radius:999px;white-space:nowrap;
+  box-shadow:0 10px 22px -10px rgba(245,158,11,.9);
+}
+.f1{top:0;left:2%;transform:rotate(-7deg);animation:bob 7s ease-in-out infinite}
+.f2{top:70px;right:0;transform:rotate(6deg);animation:bob 8s ease-in-out .8s infinite}
+.f3{bottom:10px;left:16%;transform:rotate(3deg);animation:bob 9s ease-in-out 1.6s infinite;z-index:3}
+.f4{bottom:80px;right:6%;width:215px;transform:rotate(-4deg);animation:bob 7.6s ease-in-out .4s infinite}
+.f4 img{height:130px}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.hero-avatars{position:absolute;bottom:-6px;right:8%;display:flex;align-items:center;gap:.6rem;background:rgba(11,16,32,.42);border:1px solid rgba(255,255,255,.22);padding:.45rem .9rem .45rem .5rem;border-radius:999px;backdrop-filter:blur(10px);font-size:.8rem}
+.avatars-stack{display:flex}
+.avatars-stack img{width:30px;height:30px;border-radius:50%;border:2px solid rgba(255,255,255,.9);object-fit:cover;margin-left:-9px}
+.avatars-stack img:first-child{margin-left:0}
+
+/* ========================= CATEGORIES ========================= */
+.cat-scroll{display:flex;gap:1rem;overflow-x:auto;padding:.4rem .3rem 1.2rem;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.cat-scroll::-webkit-scrollbar{height:6px}
+.cat-scroll::-webkit-scrollbar-thumb{background:rgba(49,46,129,.25);border-radius:99px}
+.cat-tile{
+  flex:0 0 auto;width:140px;scroll-snap-align:start;background:var(--surface-2);
+  border:1px solid var(--line);border-radius:20px;padding:1.15rem .9rem;text-align:center;cursor:pointer;
+  box-shadow:var(--sh-1);transition:transform .3s cubic-bezier(.2,.9,.3,1.3),box-shadow .3s,border-color .3s;
+}
+.cat-tile:hover{transform:translateY(-7px);box-shadow:var(--sh-2);border-color:rgba(79,70,229,.4)}
+.cat-ico{
+  width:52px;height:52px;margin:0 auto .7rem;border-radius:16px;display:grid;place-items:center;
+  background:linear-gradient(140deg,rgba(79,70,229,.12),rgba(245,158,11,.16));color:var(--indigo-600);
+  transition:.3s;
+}
+.cat-tile:hover .cat-ico{background:var(--grad-brand);color:#fff;transform:rotate(-8deg)}
+.cat-name{font-family:var(--font-d);font-weight:700;font-size:.9rem;letter-spacing:-.02em}
+.cat-count{font-size:.75rem;color:var(--muted)}
+
+/* ========================= OBJECT CARDS ======================= */
+.grid-obj{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
+.obj-card{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;
+  box-shadow:var(--sh-1);transition:transform .35s cubic-bezier(.2,.9,.3,1.2),box-shadow .35s;
+  display:flex;flex-direction:column;position:relative;
+}
+.obj-card:hover{transform:translateY(-6px);box-shadow:var(--sh-2)}
+.obj-media{position:relative;overflow:hidden;aspect-ratio:4/3;background:#F1EDE6}
+.obj-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.3,1)}
+.obj-card:hover .obj-media img{transform:scale(1.07)}
+.obj-media .pill{position:absolute;top:.75rem;left:.75rem;backdrop-filter:blur(8px);background:rgba(20,184,166,.92);color:#032E29}
+.obj-media .pill.reserved{background:rgba(245,158,11,.94);color:#3B2405}
+.heart{
+  position:absolute;top:.6rem;right:.6rem;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;
+  background:rgba(255,255,255,.92);display:grid;place-items:center;color:#64748B;
+  box-shadow:0 6px 16px -8px rgba(11,16,32,.5);transition:.25s;
+}
+.heart:hover{transform:scale(1.12);color:var(--rose-500)}
+.heart.on{color:var(--rose-500);background:#fff}
+.heart.on svg{fill:currentColor;animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.5)}100%{transform:scale(1)}}
+.obj-body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.obj-title{font-size:1.02rem;font-weight:700;letter-spacing:-.02em}
+.obj-loc{display:flex;align-items:center;gap:.35rem;font-size:.83rem;color:var(--muted)}
+.obj-foot{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-top:auto;padding-top:.7rem;border-top:1px dashed var(--line)}
+.owner{display:flex;align-items:center;gap:.5rem;font-size:.82rem;color:var(--muted);min-width:0}
+.owner img{width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(79,70,229,.35)}
+.owner span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.price{font-family:var(--font-d);font-weight:800;font-size:1.12rem;color:var(--amber-500);letter-spacing:-.02em;white-space:nowrap}
+.price small{font-size:.7rem;color:var(--muted);font-weight:600;font-family:var(--font-b)}
+
+/* ======================== COMMENT ÇA MARCHE =================== */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;position:relative}
+.step{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-card);
+  padding:2rem 1.7rem 1.8rem;box-shadow:var(--sh-1);position:relative;overflow:hidden;
+  transition:transform .35s,box-shadow .35s;
+}
+.step:hover{transform:translateY(-6px);box-shadow:var(--sh-2)}
+.step-num{
+  font-family:var(--font-d);font-weight:800;font-size:3.6rem;line-height:1;letter-spacing:-.05em;
+  background:linear-gradient(135deg,var(--indigo-600),var(--violet-500) 45%,var(--amber-500));
+  -webkit-background-clip:text;background-clip:text;color:transparent;opacity:.92;
+}
+.step h3{font-size:1.25rem;margin:.9rem 0 .5rem}
+.step p{color:var(--muted);font-size:.95rem}
+.step::after{content:"";position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.16),transparent 70%);transition:.4s}
+.step:hover::after{transform:scale(1.5)}
+.callout{
+  margin-top:2rem;display:flex;gap:1.3rem;align-items:center;flex-wrap:wrap;
+  background:linear-gradient(120deg,rgba(79,70,229,.07),rgba(245,158,11,.1));
+  border:1px dashed rgba(79,70,229,.35);border-radius:20px;padding:1.5rem 1.7rem;
+}
+.callout-ico{width:54px;height:54px;border-radius:16px;background:var(--grad-brand);display:grid;place-items:center;color:#fff;flex:none;box-shadow:0 14px 30px -14px rgba(79,70,229,.9)}
+.callout h4{font-size:1.05rem;margin-bottom:.25rem}
+.callout p{font-size:.92rem;color:var(--muted)}
+
+/* ============================ BAND ============================ */
+.band{position:relative;background:linear-gradient(120deg,#241F6B,#312E81 45%,#4F46E5);color:#fff;overflow:hidden;padding:4.5rem 0}
+.band::before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.5),transparent 70%);right:-120px;top:-200px;filter:blur(40px)}
+.band::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(80% 80% at 50% 50%,#000,transparent)}
+.band-inner{position:relative;z-index:2;display:flex;gap:2.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.band h2{font-size:clamp(1.5rem,2.6vw,2.15rem);max-width:26ch;line-height:1.22}
+.band h2 .hl{color:var(--amber-300)}
+.band p{color:rgba(255,255,255,.8);max-width:46ch;margin-top:.8rem;font-size:.98rem}
+
+/* =========================== FOOTER =========================== */
+.footer{background:var(--ink);color:#CBD2E4;padding:4.5rem 0 2rem;position:relative;overflow:hidden}
+.footer::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 100% at 85% 0%,rgba(79,70,229,.35),transparent 60%),radial-gradient(50% 80% at 10% 100%,rgba(245,158,11,.16),transparent 60%)}
+.footer-inner{position:relative;z-index:2}
+.foot-grid{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:2.4rem}
+.foot-brand p{font-size:.9rem;color:#8E98B8;margin-top:.9rem;max-width:30ch}
+.newsletter{margin-top:1.4rem;display:flex;gap:.5rem;max-width:330px}
+.newsletter input{
+  flex:1;min-width:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  border-radius:13px;padding:.7rem .9rem;color:#fff;font-size:.9rem;
+}
+.newsletter input::placeholder{color:#7C87A8}
+.newsletter input:focus{outline:none;border-color:var(--amber-500);background:rgba(255,255,255,.11)}
+.foot-col h4{font-family:var(--font-d);font-size:.8rem;text-transform:uppercase;letter-spacing:.14em;color:#fff;margin-bottom:1rem}
+.foot-col a{display:block;padding:.32rem 0;font-size:.9rem;color:#98A2C0;transition:.2s}
+.foot-col a:hover{color:var(--amber-300);transform:translateX(4px)}
+.foot-bottom{
+  margin-top:3rem;padding-top:1.6rem;border-top:1px solid rgba(255,255,255,.1);
+  display:flex;justify-content:space-between;align-items:center;gap:1.2rem;flex-wrap:wrap;
+  font-size:.85rem;color:#8E98B8;
+}
+.socials{display:flex;gap:.6rem}
+.socials a{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);display:grid;place-items:center;color:#CBD2E4;transition:.25s}
+.socials a:hover{background:var(--grad-brand);color:#fff;transform:translateY(-3px)}
+
+/* ====================== PAGE SWITCHER ========================= */
+.switcher{
+  position:fixed;bottom:1.1rem;left:50%;transform:translateX(-50%);z-index:55;
+  display:flex;gap:.25rem;padding:.35rem;border-radius:999px;
+  background:rgba(11,16,32,.86);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);
+  box-shadow:0 22px 50px -22px rgba(11,16,32,.9);
+}
+.switcher button{
+  border:0;background:transparent;color:rgba(255,255,255,.68);font-size:.78rem;font-weight:600;
+  padding:.5rem .95rem;border-radius:999px;cursor:pointer;transition:.25s;font-family:var(--font-b);
+}
+.switcher button:hover{color:#fff;background:rgba(255,255,255,.12)}
+.switcher button.on{background:var(--grad-amber);color:#3B2405}
+
+/* ================= PAGE : ANNONCES (bandeau + filtres) ========= */
+.search-strip{position:relative;color:#fff;padding:9rem 0 3.2rem;overflow:hidden}
+.strip-inner{position:relative;z-index:2}
+.strip-title{font-size:clamp(2.1rem,4vw,3.3rem);font-weight:800;margin:1.1rem 0 1.6rem}
+.muted-inline{color:var(--muted);font-weight:500}
+.search-layout{display:grid;grid-template-columns:286px 1fr;gap:2.6rem;align-items:start}
+
+.filters{
+  position:sticky;top:96px;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:22px;padding:1.4rem 1.35rem;box-shadow:var(--sh-1);
+}
+.filters-head{display:flex;justify-content:space-between;align-items:center;gap:.7rem;margin-bottom:.4rem}
+.filters-head h2{font-size:1.12rem}
+.link-reset{
+  display:inline-flex;align-items:center;gap:.4rem;background:none;border:0;cursor:pointer;
+  font-size:.82rem;font-weight:600;color:var(--indigo-600);padding:.3rem .4rem;border-radius:8px;transition:.2s;
+}
+.link-reset:hover{background:rgba(79,70,229,.09)}
+.f-group{border:0;padding:1.05rem 0;margin:0;border-top:1px dashed var(--line)}
+.f-group legend{font-family:var(--font-d);font-weight:700;font-size:.9rem;letter-spacing:-.02em;padding:0;margin-bottom:.6rem}
+.f-check,.f-radio{display:flex;align-items:center;gap:.6rem;padding:.4rem .35rem;font-size:.9rem;cursor:pointer;border-radius:9px;transition:background .2s}
+.f-check:hover,.f-radio:hover{background:rgba(79,70,229,.06)}
+.f-check input,.f-radio input,.remember input{accent-color:var(--indigo-600);width:17px;height:17px;cursor:pointer;flex:none}
+.f-check em{margin-left:auto;font-style:normal;font-size:.76rem;color:var(--muted)}
+.range-val{display:flex;justify-content:space-between;align-items:baseline;font-size:.8rem;color:var(--muted);margin-bottom:.55rem}
+.range-val strong{font-family:var(--font-d);font-weight:800;font-size:1rem;color:var(--amber-500)}
+input[type=range]{width:100%;accent-color:var(--amber-500);cursor:pointer}
+.date-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.date-row label{display:block;font-size:.75rem;color:var(--muted);font-weight:600;margin-bottom:.3rem}
+.date-row input{width:100%;border:1.5px solid var(--line);border-radius:11px;padding:.5rem .55rem;font-size:.82rem;background:#FDFCFA}
+.date-row input:focus{outline:none;border-color:var(--indigo-600);box-shadow:0 0 0 4px rgba(79,70,229,.14)}
+.f-toggle{display:flex;justify-content:space-between;align-items:center;gap:.9rem}
+.f-toggle label{font-size:.9rem;font-weight:600;cursor:pointer}
+.switch{position:relative;display:inline-block;flex:none}
+.switch input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.slider{display:block;width:46px;height:26px;border-radius:99px;background:#DCE0EA;transition:background .3s;pointer-events:none}
+.slider::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(11,16,32,.3);transition:transform .3s}
+.switch input:checked + .slider{background:var(--indigo-600)}
+.switch input:checked + .slider::after{transform:translateX(20px)}
+.switch input:focus-visible + .slider{outline:3px solid var(--amber-500);outline-offset:3px}
+.filters .btn{margin-top:1.1rem}
+
+.results-head{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.results-head p{font-size:1.05rem}
+.results-head #resultCount{font-family:var(--font-d);font-weight:800;font-size:1.5rem;color:var(--indigo-600);letter-spacing:-.03em}
+.sort-box{display:flex;align-items:center;gap:.6rem;font-size:.86rem;color:var(--muted);font-weight:600}
+.sort-box select{border:1.5px solid var(--line);border-radius:12px;padding:.6rem .85rem;background:#fff;font-size:.9rem;font-weight:600;color:var(--ink);cursor:pointer;transition:.2s}
+.sort-box select:hover{border-color:rgba(79,70,229,.5)}
+.sort-box select:focus{outline:none;border-color:var(--indigo-600);box-shadow:0 0 0 4px rgba(79,70,229,.14)}
+.grid-search{grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.grid-search .obj-card[hidden]{display:none}
+.load-more{text-align:center;margin-top:2.6rem}
+.load-note{font-size:.82rem;color:var(--muted);margin-top:.8rem}
+
+.empty-state{
+  text-align:center;background:var(--surface-2);border:2px dashed rgba(79,70,229,.35);
+  border-radius:26px;padding:3.2rem 2rem;box-shadow:var(--sh-1);
+}
+.empty-visual{width:98px;height:98px;margin:0 auto 1.3rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(140deg,rgba(79,70,229,.14),rgba(245,158,11,.2));color:var(--indigo-600);animation:bob 5s ease-in-out infinite}
+.empty-state h3{font-size:1.45rem;margin-bottom:.7rem}
+.empty-state p{color:var(--muted);max-width:56ch;margin:0 auto 1.5rem;font-size:.95rem}
+.empty-actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+
+/* ==================== PAGE : CONNEXION ========================= */
+.auth-split{display:grid;grid-template-columns:1.04fr 1fr;min-height:100vh}
+.auth-aside{position:relative;color:#fff;padding:9rem 0 4.5rem;overflow:hidden}
+.auth-aside-inner{width:min(540px,86%);margin-inline:auto;position:relative;z-index:2}
+.auth-aside h2{font-size:clamp(1.9rem,2.5vw,2.65rem);line-height:1.14;margin:1.3rem 0 1rem;font-weight:800}
+.auth-aside > .auth-aside-inner > p{color:rgba(255,255,255,.85);font-size:1rem;max-width:46ch}
+.benefits{list-style:none;padding:0;margin:2rem 0;display:grid;gap:.95rem}
+.benefits li{display:flex;gap:.8rem;align-items:flex-start;font-size:.95rem;color:rgba(255,255,255,.9);line-height:1.5}
+.b-ico{width:30px;height:30px;border-radius:10px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;color:#FCD34D;flex:none}
+.quote{margin:0;background:rgba(11,16,32,.34);border:1px solid rgba(255,255,255,.18);border-radius:22px;padding:1.4rem 1.5rem;backdrop-filter:blur(14px)}
+.quote blockquote{margin:0;font-size:1.02rem;line-height:1.65;color:rgba(255,255,255,.94)}
+.quote figcaption{display:flex;align-items:center;gap:.75rem;margin-top:1rem;font-size:.86rem}
+.quote figcaption img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid rgba(255,255,255,.6)}
+.quote figcaption small{color:rgba(255,255,255,.7)}
+
+.auth-form-wrap{display:grid;place-items:center;padding:8rem 4vw 4.5rem;background:var(--surface)}
+.auth-card{width:min(585px,100%);background:var(--surface-2);border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh-3);padding:2rem 2.1rem 2.3rem}
+.auth-tabs{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#F1EEF8;border-radius:15px;padding:5px;margin-bottom:1.7rem}
+.auth-tabs button{
+  position:relative;z-index:2;padding:.65rem;border:0;background:transparent;border-radius:11px;
+  font-weight:600;font-size:.94rem;color:var(--muted);cursor:pointer;transition:color .3s;
+}
+.auth-tabs button.on{color:var(--indigo-600)}
+.tab-glider{position:absolute;top:5px;left:5px;width:calc(50% - 5px);height:calc(100% - 10px);background:#fff;border-radius:11px;box-shadow:var(--sh-1);transition:transform .34s cubic-bezier(.4,0,.2,1)}
+.auth-tabs.to-login .tab-glider{transform:translateX(100%)}
+.auth-panel.on{display:block;animation:fadeUp .5s cubic-bezier(.2,.8,.3,1)}
+.auth-title{font-size:1.75rem}
+.auth-sub{color:var(--muted);font-size:.93rem;margin:.5rem 0 1.5rem}
+.field{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1.05rem;min-width:0}
+.field label{font-size:.85rem;font-weight:600}
+.opt{color:var(--muted);font-weight:500;font-size:.76rem}
+.field input,.field select{
+  width:100%;padding:.74rem .92rem;border:1.5px solid var(--line);border-radius:13px;
+  background:#FDFCFA;font-size:.95rem;transition:border-color .2s,box-shadow .2s,background .2s;
+}
+.field input::placeholder{color:#9AA3B8}
+.field input:focus,.field select:focus{outline:none;border-color:var(--indigo-600);box-shadow:0 0 0 4px rgba(79,70,229,.15);background:#fff}
+.field input.invalid{border-color:var(--rose-500);background:rgba(244,63,94,.05)}
+.field input.invalid:focus{box-shadow:0 0 0 4px rgba(244,63,94,.16)}
+.err{color:#BE123C;font-size:.78rem;display:flex;gap:.35rem}
+.help{color:var(--muted);font-size:.78rem}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:3rem}
+.pw-toggle{position:absolute;right:.5rem;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:transparent;border-radius:10px;cursor:pointer;color:var(--muted);display:grid;place-items:center;transition:.2s}
+.pw-toggle:hover{background:rgba(79,70,229,.1);color:var(--indigo-600)}
+.label-row{display:flex;justify-content:space-between;align-items:baseline;gap:.7rem}
+.link-mini{font-size:.8rem;font-weight:600;color:var(--indigo-600)}
+.link-mini:hover{text-decoration:underline}
+.remember{display:flex;align-items:center;gap:.6rem;font-size:.88rem;margin:.15rem 0 1.25rem;cursor:pointer}
+.auth-panel .btn-block{padding:.95rem 1.35rem;font-size:1rem}
+.or{display:flex;align-items:center;gap:.95rem;margin:1.4rem 0 1.1rem;color:var(--muted);font-size:.8rem}
+.or::before,.or::after{content:"";height:1px;flex:1;background:var(--line)}
+.social-auth{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.fine{margin-top:1.35rem;font-size:.79rem;color:var(--muted);text-align:center;line-height:1.55}
+.fine a{color:var(--indigo-600);font-weight:600}
+.fine a:hover{text-decoration:underline}
+
+/* ==================== PAGE : PROFIL ============================ */
+.profile-banner{position:relative;color:#fff;padding:9rem 0 3.5rem;overflow:visible}
+.banner-inner{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+.profile-id{display:flex;align-items:center;gap:1.5rem}
+.avatar-ring{
+  width:106px;height:106px;border-radius:50%;flex:none;padding:5px;transform:translateY(46px);
+  background:conic-gradient(from 150deg,#FCD34D,#F59E0B,#7C3AED,#4F46E5,#FCD34D);
+  box-shadow:0 24px 44px -20px rgba(11,16,32,.9);display:grid;place-items:center;z-index:3;
+}
+.avatar-core{
+  width:100%;height:100%;border-radius:50%;background:linear-gradient(140deg,#312E81,#4F46E5 60%,#7C3AED);
+  display:grid;place-items:center;font-family:var(--font-d);font-weight:800;font-size:2.1rem;letter-spacing:-.04em;
+  border:4px solid rgba(255,255,255,.95);
+}
+.profile-meta h1{font-size:clamp(1.7rem,3vw,2.4rem);font-weight:800}
+.p-mail{color:rgba(255,255,255,.8);font-size:.92rem;margin-top:.25rem}
+.p-pills{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+.profile-layout{padding-top:4.6rem}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin-bottom:2rem}
+.stat{background:var(--surface-2);border:1px solid var(--line);border-radius:20px;padding:1.25rem 1.4rem;box-shadow:var(--sh-1);position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.stat:hover{transform:translateY(-5px);box-shadow:var(--sh-2)}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--grad-brand)}
+.stat-num{display:block;font-family:var(--font-d);font-weight:800;font-size:2.05rem;letter-spacing:-.04em;background:linear-gradient(125deg,var(--indigo-600),var(--violet-500) 60%,var(--amber-500));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-lbl{font-size:.85rem;color:var(--muted)}
+
+.profile-grid{display:grid;grid-template-columns:1fr 335px;gap:1.6rem;align-items:start}
+.panel{background:var(--surface-2);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh-1);overflow:hidden}
+.panel-tabs{display:flex;padding:.5rem .55rem 0;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#FBFAFF,#fff);overflow-x:auto;scrollbar-width:thin}
+.panel-tabs button{
+  padding:.9rem 1.15rem;border:0;background:transparent;font-weight:600;font-size:.92rem;color:var(--muted);
+  cursor:pointer;position:relative;white-space:nowrap;transition:color .25s;border-radius:10px 10px 0 0;
+}
+.panel-tabs button:hover{color:var(--ink);background:rgba(79,70,229,.05)}
+.panel-tabs button.on{color:var(--indigo-600)}
+.panel-tabs button.on::after{content:"";position:absolute;left:1.1rem;right:1.1rem;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--grad-brand)}
+.tab-badge{background:rgba(245,158,11,.18);color:#9A5B04;font-size:.7rem;font-weight:700;padding:.12rem .5rem;border-radius:99px;margin-left:.35rem}
+.panel-body{padding:1.5rem}
+.panel-body.on{animation:fadeUp .45s cubic-bezier(.2,.8,.3,1)}
+
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+.mini-card{display:grid;grid-template-columns:100px 1fr;gap:.9rem;border:1px solid var(--line);border-radius:18px;padding:.8rem;background:#FDFCFA;transition:transform .3s,box-shadow .3s,border-color .3s}
+.mini-card:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:rgba(79,70,229,.35)}
+.mini-card img{width:100px;height:100%;min-height:96px;object-fit:cover;border-radius:12px}
+.mini-body h3{font-size:.98rem;margin:.45rem 0 .15rem}
+.mini-body p{font-size:.82rem;color:var(--muted)}
+.mini-actions{display:flex;gap:.5rem;margin-top:.7rem;flex-wrap:wrap}
+.btn-ghost-dark{background:transparent;border:1px solid rgba(244,63,94,.35);color:#BE123C}
+.btn-ghost-dark:hover{background:rgba(244,63,94,.09);border-color:var(--rose-500);transform:translateY(-2px)}
+.add-card{
+  border:2px dashed rgba(79,70,229,.4);background:rgba(79,70,229,.05);border-radius:18px;
+  display:grid;place-items:center;gap:.35rem;padding:1.5rem 1rem;cursor:pointer;
+  font-family:var(--font-d);font-weight:700;font-size:1rem;color:var(--indigo-600);transition:.3s;
+}
+.add-card:hover{background:var(--indigo-600);border-color:var(--indigo-600);color:#fff;transform:translateY(-4px);box-shadow:0 18px 34px -16px rgba(79,70,229,.8)}
+.add-card small{font-family:var(--font-b);font-weight:500;font-size:.75rem;color:var(--muted)}
+.add-card:hover small{color:rgba(255,255,255,.85)}
+.add-plus{width:40px;height:40px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.5rem;line-height:1;box-shadow:var(--sh-1);color:var(--indigo-600)}
+
+.req-list{display:flex;flex-direction:column}
+.req-row{display:grid;grid-template-columns:58px 1fr auto auto;gap:1rem;align-items:center;padding:.85rem .5rem;border-bottom:1px dashed var(--line);border-radius:14px;transition:background .25s}
+.req-row:last-child{border-bottom:0}
+.req-row:hover{background:#FBFAFF}
+.req-obj{width:58px;height:50px;object-fit:cover;border-radius:10px}
+.req-info{display:flex;flex-direction:column;min-width:0}
+.req-info strong{font-size:.95rem;font-weight:600}
+.req-info span{font-size:.82rem;color:var(--muted)}
+.req-info b{color:var(--ink);font-weight:600}
+.req-actions{display:flex;gap:.5rem;justify-content:flex-end;align-items:center}
+
+.side-col{display:grid;gap:1.4rem}
+.card-side{background:var(--surface-2);border:1px solid var(--line);border-radius:22px;padding:1.4rem;box-shadow:var(--sh-1)}
+.card-side h3{display:flex;align-items:center;gap:.65rem;font-size:1.02rem;margin-bottom:1.05rem}
+.side-ico{width:32px;height:32px;border-radius:10px;background:rgba(79,70,229,.12);color:var(--indigo-600);display:grid;place-items:center;flex:none}
+.side-ico.amber{background:rgba(245,158,11,.16);color:#B45309}
+.side-list{list-style:none;padding:0;margin:0 0 1.1rem;display:grid;gap:.55rem}
+.side-list li{display:flex;justify-content:space-between;gap:.7rem;align-items:center;font-size:.84rem;padding:.6rem .7rem;background:#FDFCFA;border:1px solid var(--line);border-radius:11px}
+.side-list span{color:var(--muted)}
+.side-list strong{font-weight:600;text-align:right}
+.side-list strong.off{color:#B45309}
+.side-empty{text-align:center;padding:.4rem 0 1.2rem}
+.side-empty-ico{width:48px;height:48px;margin:0 auto .75rem;border-radius:50%;background:rgba(20,184,166,.15);color:#0B6B61;display:grid;place-items:center;font-weight:800;font-size:1.25rem}
+.side-empty p{font-size:.85rem;color:var(--muted);line-height:1.55}
+.side-empty strong{color:var(--ink)}
+
+.card-form{background:var(--surface-2);border:1px solid var(--line);border-radius:24px;padding:2.1rem;box-shadow:var(--sh-1);margin-top:2rem}
+.card-form-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.card-form-head h2{font-size:1.65rem;margin-top:.5rem}
+.edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem 1.5rem}
+.field-wide{grid-column:1/-1}
+.edit-actions{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;padding-top:1.1rem;border-top:1px dashed var(--line)}
+.edit-actions .help{margin:0;max-width:48ch}
+
+/* ==================== REVEAL ANIMATIONS ======================= */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.3,1),transform .8s cubic-bezier(.2,.8,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.08s}
+.reveal[data-d="2"]{transition-delay:.16s}
+.reveal[data-d="3"]{transition-delay:.24s}
+.reveal[data-d="4"]{transition-delay:.32s}
+.reveal[data-d="5"]{transition-delay:.4s}
+.reveal[data-d="6"]{transition-delay:.48s}
+.reveal[data-d="7"]{transition-delay:.56s}
+.hero-anim{opacity:0;animation:fadeUp .9s cubic-bezier(.2,.8,.3,1) forwards}
+.hero-anim.d1{animation-delay:.1s}.hero-anim.d2{animation-delay:.24s}.hero-anim.d3{animation-delay:.38s}
+.hero-anim.d4{animation-delay:.52s}.hero-anim.d5{animation-delay:.66s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+
+/* ========================= RESPONSIVE ========================== */
+@media (max-width:1140px){
+  .grid-search{grid-template-columns:repeat(2,1fr)}
+  .floaters{height:500px}
+  .floater{width:225px}
+}
+@media (max-width:1020px){
+  .nav-links{display:none}
+  .burger{display:grid}
+  .nav-cta .nav-ghost,.nav-cta > .btn-primary{display:none}
+  .hero-grid{grid-template-columns:1fr;gap:2.5rem}
+  .hero{min-height:auto;padding:8.5rem 0 4.5rem}
+  .floaters{height:470px;max-width:560px;margin-inline:auto}
+  .search-layout{grid-template-columns:1fr;gap:2rem}
+  .filters{position:static}
+  .filters .f-group{display:inline-block;width:calc(50% - .8rem);vertical-align:top;border-top:1px dashed var(--line);margin-right:1.4rem}
+  .filters-head,.filters .btn{display:flex;width:100%}
+  .auth-split{grid-template-columns:1fr}
+  .auth-aside{padding:8.5rem 0 4rem}
+  .auth-form-wrap{padding:3.5rem 5vw 4.5rem}
+  .profile-grid{grid-template-columns:1fr}
+  .side-col{grid-template-columns:1fr 1fr;display:grid}
+  .steps{grid-template-columns:1fr;gap:1.2rem}
+  .foot-grid{grid-template-columns:1.3fr 1fr 1fr;gap:2rem}
+}
+@media (max-width:820px){
+  .grid-obj{grid-template-columns:repeat(2,1fr);gap:1.2rem}
+  .grid-search{grid-template-columns:repeat(2,1fr)}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .mini-grid{grid-template-columns:1fr}
+  .band-inner{flex-direction:column;align-items:flex-start;gap:1.6rem}
+  .section{padding:4rem 0}
+  .search-strip{padding:8rem 0 2.6rem}
+}
+@media (max-width:640px){
+  body{font-size:15.5px}
+  .grid-obj,.grid-search{grid-template-columns:1fr}
+  .floaters{height:420px;max-width:390px}
+  .floater{width:195px;padding:.55rem}
+  .floater img{height:120px}
+  .f4{width:175px}
+  .f4 img{height:96px}
+  .hero-avatars{right:2%;font-size:.72rem}
+  .searchbar{flex-direction:column;align-items:stretch;border-radius:22px}
+  .sb-field{flex:1 1 auto}
+  .sb-field + .sb-field{border-left:0;border-top:1px solid rgba(255,255,255,.25)}
+  .searchbar .btn-amber{width:100%}
+  .trust{gap:1.3rem}
+  .trust-num{font-size:1.35rem}
+  .field-row{grid-template-columns:1fr}
+  .edit-grid{grid-template-columns:1fr}
+  .social-auth{grid-template-columns:1fr}
+  .auth-card{padding:1.6rem 1.25rem 1.8rem;border-radius:22px}
+  .filters .f-group{display:block;width:100%;margin-right:0}
+  .profile-banner{padding:8rem 0 3rem}
+  .profile-id{flex-direction:column;align-items:flex-start;gap:1rem}
+  .avatar-ring{width:88px;height:88px;transform:translateY(30px);margin-bottom:-14px}
+  .avatar-core{font-size:1.7rem}
+  .profile-layout{padding-top:3.6rem}
+  .side-col{grid-template-columns:1fr}
+  .req-row{grid-template-columns:58px 1fr;row-gap:.6rem}
+  .req-row .pill{grid-column:2;justify-self:start}
+  .req-actions{grid-column:1/-1;justify-content:flex-start}
+  .card-form{padding:1.5rem 1.2rem}
+  .foot-grid{grid-template-columns:1fr;gap:1.8rem}
+  .foot-bottom{flex-direction:column;align-items:flex-start}
+  .switcher{bottom:.7rem;gap:.1rem;padding:.3rem}
+  .switcher button{padding:.45rem .68rem;font-size:.72rem}
+  .section-head{margin-bottom:1.8rem}
+  .callout{padding:1.3rem 1.2rem}
+  .callout .btn{margin-left:0!important;width:100%}
+  .band{padding:3.5rem 0}
+  .auth-aside h2{font-size:1.75rem}
+  .empty-state{padding:2.4rem 1.3rem}
+}
+@media (max-width:420px){
+  .trust{flex-direction:column;gap:.9rem}
+  .cat-tile{width:126px}
+  .stats-row{grid-template-columns:1fr}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+  .hero-anim{opacity:1;animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ NAVBAR ============================ -->
+<header class="nav on-dark" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo" data-nav="home" aria-label="Kri Liya — accueil">
+      <span class="logo-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.6 7.6a5 5 0 1 1-7.1 7.1 5 5 0 0 1 7.1-7.1zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3"/></svg>
+      </span>
+      <span><span class="kri">Kri</span> <span class="liya">Liya</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#" data-nav="home" class="active">Accueil</a>
+      <a href="#" data-nav="search">Annonces</a>
+      <a href="#" data-nav="home" data-scroll="steps">Comment ça marche</a>
+      <a href="#" data-nav="profile">Profil</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="nav-ghost" data-nav="auth" type="button">Se connecter</button>
+      <button class="btn btn-primary" data-nav="search" type="button">Publier un objet</button>
+      <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<aside class="mobile-menu" id="mobileMenu" aria-label="Menu mobile">
+  <div class="mm-head">
+    <span class="logo"><span class="logo-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.6 7.6a5 5 0 1 1-7.1 7.1 5 5 0 0 1 7.1-7.1zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3"/></svg></span><span><span class="kri">Kri</span> <span class="liya">Liya</span></span></span>
+    <button class="mm-close" id="mmClose" type="button" aria-label="Fermer le menu">✕</button>
+  </div>
+  <a href="#" data-nav="home">Accueil</a>
+  <a href="#" data-nav="search">Annonces</a>
+  <a href="#" data-nav="home" data-scroll="steps">Comment ça marche</a>
+  <a href="#" data-nav="profile">Profil</a>
+  <a href="#" data-nav="auth">Se connecter</a>
+  <button class="btn btn-primary btn-block" data-nav="search" type="button" style="margin-top:.8rem">Publier un objet</button>
+</aside>
+
+<main id="main">
+<!-- ========================= PAGE : ACCUEIL ========================= -->
+<section class="page active" id="page-home" data-page="home">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="mesh" aria-hidden="true">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+      <div class="mesh-grain"></div>
+    </div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow-pill hero-anim d1">📍 Maroc · Location entre particuliers</span>
+        <h1 class="hero-anim d2">Prête. Loue.<br><span class="em">Rends.</span></h1>
+        <p class="hero-sub hero-anim d3">Des objets que tu n'utilises qu'une fois par mois attendent leur tour. Loue-les près de chez toi, <strong>sans friction</strong>.</p>
+
+        <form class="searchbar hero-anim d4" onsubmit="return false" role="search" aria-label="Rechercher un objet">
+          <div class="sb-field">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <label class="sr-only" for="q-home">Que cherches-tu ?</label>
+            <input id="q-home" type="search" placeholder="Que cherches-tu ?">
+          </div>
+          <div class="sb-field">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <label class="sr-only" for="cat-home">Catégorie</label>
+            <select id="cat-home">
+              <option>Catégorie</option><option>Bricolage</option><option>Électronique</option><option>Sport</option><option>Maison</option><option>Jardin</option><option>Événement</option><option>Auto</option><option>Enfants</option>
+            </select>
+          </div>
+          <div class="sb-field">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <label class="sr-only" for="ville-home">Ville</label>
+            <select id="ville-home">
+              <option>Ville</option><option>Casablanca</option><option>Rabat</option><option>Marrakech</option><option>Fès</option><option>Tanger</option><option>Agadir</option><option>Ouarzazate</option>
+            </select>
+          </div>
+          <button class="btn btn-amber" type="button" data-nav="search">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            Rechercher
+          </button>
+        </form>
+
+        <div class="trust hero-anim d5">
+          <div class="trust-item"><span class="trust-num">2 400+</span><span class="trust-lbl">objets publiés</span></div>
+          <div class="trust-item"><span class="trust-num">18</span><span class="trust-lbl">villes au Maroc</span></div>
+          <div class="trust-item"><span class="trust-num">0 DH</span><span class="trust-lbl">paiement en ligne — on se rencontre</span></div>
+        </div>
+      </div>
+
+      <div class="floaters hero-anim d3" aria-label="Objets populaires">
+        <figure class="floater f1">
+          <img src="assets/hero-remise.jpg" alt="Deux personnes échangent les clés d'un objet dans un appartement lumineux">
+          <figcaption class="fl-meta">
+            <span><span class="fl-title">Remise en main propre</span><br><span class="fl-city">Casablanca · Guéliz</span></span>
+            <span class="price-pill">40 DH / jour</span>
+          </figcaption>
+        </figure>
+        <figure class="floater f2">
+          <img src="assets/objet-trottinette.jpg" alt="Trottinette électrique sur fond clair">
+          <figcaption class="fl-meta">
+            <span><span class="fl-title">Trottinette électrique</span><br><span class="fl-city">Rabat · 5,1 km</span></span>
+          </figcaption>
+        </figure>
+        <figure class="floater f3">
+          <img src="assets/objet-machine-cafe.jpg" alt="Machine à café expresso sur fond clair">
+          <figcaption class="fl-meta">
+            <span><span class="fl-title">Machine à café expresso</span><br><span class="fl-city">Fès · 4,3 km</span></span>
+            <span class="price-pill">70 DH</span>
+          </figcaption>
+        </figure>
+        <figure class="floater f4">
+          <img src="assets/objet-appareil-photo.jpg" alt="Appareil photo reflex sur fond clair">
+          <figcaption class="fl-meta">
+            <span><span class="fl-title">Reflex DSLR</span><br><span class="fl-city">Marrakech</span></span>
+          </figcaption>
+        </figure>
+        <div class="hero-avatars">
+          <span class="avatars-stack">
+            <img src="assets/avatar-1.jpg" alt="">
+            <img src="assets/avatar-2.jpg" alt="">
+            <img src="assets/avatar-3.jpg" alt="">
+          </span>
+          <span>+ 340 prêteurs cette semaine</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATÉGORIES -->
+  <section class="section" aria-labelledby="titre-cat">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Explorer</span>
+          <h2 class="h-sec" id="titre-cat">Une catégorie pour chaque envie</h2>
+        </div>
+        <p class="sec-sub">Du week-end bricolage aux grandes tablées : ce que tu ne possèdes pas existe déjà, à deux rues de chez toi.</p>
+      </div>
+      <div class="cat-scroll reveal">
+        <button class="cat-tile" type="button" data-nav="search">
+          <span class="cat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.7 2.7-2.1-.6-.6-2.1 2.7-2.7z"/></svg></span>
+          <span class="cat-name">Bricolage</span><br><span class="cat-count">312 objets</span>
+        </button>
+        <button class="cat-tile" type="button" data-nav="search">
+          <span class="cat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="12.5" rx="2.2"/><path d="M8 21h8M12 17.5V21"/></svg></span>
+          <span class="cat-name">Électronique</span><br><span class="cat-count">248 objets</span>
+        </button>
+        <button class="cat-tile" type="button" data-nav="search">
+          <span class="cat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 8.5v7M17.5 8.5v7M4 10.5v3M20 10.5v3M6.5 12h11"/></svg></span>
+          <span class="cat-name">Sport</span><br><span class="cat-count">196 objets</span>
+        </button>
+        <button class="cat-tile" type="button" data-nav="search">
+          <span class="cat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11l8.5-7 8.5 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg></span>
+          <span class="cat-name">Maison</span><br><span class="cat-count">421 objets</span>
+        </button>
+        <button class="cat-tile" type="button" data-nav="search">
+          <span class="cat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V11"/><path d="M12 11C12 6.5 15.5 3.5 19.5 3.5c0 4.5-3 7.5-7.5 7.5z"/><path d="M12 14c-3.6 0-6.5-2.6-6.5-6.5C9.5 7.5 12 10.5 12 14z"/></svg></span>
+          <span class="cat-name">Jardin</span><br><span class="cat-count">143 objets</span>
+        </button>
+        <button class="cat-tile" type="button" data-nav="search">
+          <span class="cat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4L12 3z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg></span>
+          <span class="cat-name">Événement</span><br><span class="cat-count">97 objets</span>
+        </button>
+        <button class="cat-tile" type="button" data-nav="search">
+          <span class="cat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16.5h16"/><path d="M5.5 16.5l1.6-5.4A2.5 2.5 0 0 1 9.5 9h5a2.5 2.5 0 0 1 2.4 2.1l1.6 5.4"/><circle cx="7.5" cy="18" r="1.8"/><circle cx="16.5" cy="18" r="1.8"/></svg></span>
+          <span class="cat-name">Auto</span><br><span class="cat-count">88 objets</span>
+        </button>
+        <button class="cat-tile" type="button" data-nav="search">
+          <span class="cat-ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.6"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.6"/><circle cx="16.8" cy="7.2" r="3.7"/></svg></span>
+          <span class="cat-name">Enfants</span><br><span class="cat-count">129 objets</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANNONCES EN VEDETTE -->
+  <section class="section" style="padding-top:1.5rem" aria-labelledby="titre-vedette">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Fraîchement publiées</span>
+          <h2 class="h-sec" id="titre-vedette">Annonces en vedette</h2>
+        </div>
+        <button class="btn btn-outline" type="button" data-nav="search">Voir les 128 annonces
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>
+        </button>
+      </div>
+      <div class="grid-obj" id="grid-home"><article class="obj-card reveal" data-d="1">
+        <div class="obj-media">
+          <img src="assets/objet-perceuse.jpg" alt="Perceuse sans fil orange et grise sur fond clair">
+          <span class="pill">Disponible</span>
+          <button class="heart" type="button" aria-label="Ajouter la perceuse aux favoris" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Perceuse sans fil 18 V</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Casablanca · 2,4 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-1.jpg" alt=""><span>Yassine B.</span></span>
+            <span class="price">45 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="obj-card reveal" data-d="2">
+        <div class="obj-media">
+          <img src="assets/objet-televiseur.jpg" alt="Téléviseur à écran noir sur pied, fond clair">
+          <span class="pill">Disponible</span>
+          <button class="heart" type="button" aria-label="Ajouter le téléviseur aux favoris" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Téléviseur 4K 55"</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Rabat · 5,1 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-2.jpg" alt=""><span>Hicham D.</span></span>
+            <span class="price">80 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="obj-card reveal" data-d="3">
+        <div class="obj-media">
+          <img src="assets/objet-appareil-photo.jpg" alt="Appareil photo reflex noir avec objectif sur fond clair">
+          <span class="pill">Disponible</span>
+          <button class="heart on" type="button" aria-label="Retirer le reflex des favoris" aria-pressed="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Reflex DSLR + 35 mm</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Marrakech · 1,2 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-3.jpg" alt=""><span>Sara M.</span></span>
+            <span class="price">120 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="obj-card reveal" data-d="4">
+        <div class="obj-media">
+          <img src="assets/objet-trottinette.jpg" alt="Trottinette électrique grise sur fond clair">
+          <span class="pill">Disponible</span>
+          <button class="heart" type="button" aria-label="Ajouter la trottinette aux favoris" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Trottinette électrique</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Casablanca · 3,7 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-1.jpg" alt=""><span>Imane H.</span></span>
+            <span class="price">60 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="obj-card reveal" data-d="1">
+        <div class="obj-media">
+          <img src="assets/objet-tente.jpg" alt="Tente de camping verte montée sur fond clair">
+          <span class="pill reserved">Réservée le 22/12</span>
+          <button class="heart" type="button" aria-label="Ajouter la tente aux favoris" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Tente de camping 4 places</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Ouarzazate · 8,0 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-2.jpg" alt=""><span>Fatima A.</span></span>
+            <span class="price">55 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="obj-card reveal" data-d="2">
+        <div class="obj-media">
+          <img src="assets/objet-machine-cafe.jpg" alt="Machine à café expresso en acier inoxydable sur fond clair">
+          <span class="pill">Disponible</span>
+          <button class="heart" type="button" aria-label="Ajouter la machine à café aux favoris" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Machine à café expresso</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Fès · 4,3 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-3.jpg" alt=""><span>Soufiane R.</span></span>
+            <span class="price">70 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="obj-card reveal" data-d="3">
+        <div class="obj-media">
+          <img src="assets/objet-velo.jpg" alt="Vélo de ville turquoise sur fond clair">
+          <span class="pill">Disponible</span>
+          <button class="heart" type="button" aria-label="Ajouter le vélo aux favoris" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Vélo de ville 7 vitesses</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Tanger · 2,9 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-1.jpg" alt=""><span>Karim L.</span></span>
+            <span class="price">35 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="obj-card reveal" data-d="4">
+        <div class="obj-media">
+          <img src="assets/objet-table-pliante.jpg" alt="Table pliante en bois clair sur fond clair">
+          <span class="pill">Disponible</span>
+          <button class="heart" type="button" aria-label="Ajouter la table aux favoris" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Table pliante 6 places</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Agadir · 6,5 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-2.jpg" alt=""><span>Nadia E.</span></span>
+            <span class="price">25 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article></div>
+    </div>
+  </section>
+
+  <!-- COMMENT ÇA MARCHE -->
+  <section class="section" id="steps" aria-labelledby="titre-steps">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">Simple comme bonjour</span>
+          <h2 class="h-sec" id="titre-steps">Comment ça marche</h2>
+        </div>
+        <p class="sec-sub">Trois étapes, zéro paperasse. La confiance vient du processus, pas des petites lignes.</p>
+      </div>
+      <div class="steps">
+        <article class="step reveal" data-d="1">
+          <span class="step-num">01</span>
+          <h3>Trouve ton objet</h3>
+          <p>Filtre par catégorie, ville et prix. Chaque annonce affiche la distance réelle, la dispo et la note du propriétaire.</p>
+        </article>
+        <article class="step reveal" data-d="2">
+          <span class="step-num">02</span>
+          <h3>Envoie ta demande</h3>
+          <p>Choisis tes dates, échange dans la messagerie et fixe l'heure de remise. Le propriétaire accepte ou refuse en un clic.</p>
+        </article>
+        <article class="step reveal" data-d="3">
+          <span class="step-num">03</span>
+          <h3>Remise &amp; retour documentés</h3>
+          <p>Check-list commune et photos des deux côtés à la remise comme au retour : chacun garde une trace claire.</p>
+        </article>
+      </div>
+      <div class="callout reveal">
+        <span class="callout-ico" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l2.5 2.5L16 8.5"/><rect x="4" y="3.5" width="16" height="17" rx="3"/><path d="M8.5 3.5V2.8h7v.7"/></svg>
+        </span>
+        <div>
+          <h4>La check-list de remise, obligatoire à chaque location</h4>
+          <p>État de l'objet, accessoires, niveau de charge, éventuelles rayures — validés par les deux parties avec photos horodatées. C'est ce qui évite les litiges, et ça fait partie du cœur de l'application.</p>
+        </div>
+        <button class="btn btn-primary" type="button" data-nav="search" style="margin-left:auto">Essayer une location</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BAND -->
+  <section class="band">
+    <div class="container band-inner">
+      <div class="reveal">
+        <h2>On documente chaque remise et chaque retour. <span class="hl">Pas de paiement en ligne, pas d'assurance :</span> juste une trace claire pour éviter les litiges.</h2>
+        <p>On se rencontre, on vérifie l'objet ensemble, on repart avec une preuve partagée. La confiance, au Maroc, ça se construit de vive voix.</p>
+      </div>
+      <div class="reveal" data-d="2" style="display:flex;gap:.8rem;flex-wrap:wrap">
+        <button class="btn btn-amber" type="button" data-nav="auth">Créer mon compte</button>
+        <button class="btn btn-ghost" type="button" data-nav="home" data-scroll="steps">Voir la charte de remise</button>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ========================= PAGE : ANNONCES ======================== -->
+<section class="page" id="page-search" data-page="search">
+  <div class="search-strip">
+    <div class="mesh" aria-hidden="true">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="mesh-grain"></div>
+    </div>
+    <div class="container strip-inner">
+      <span class="eyebrow-pill hero-anim d1">🔎 128 objets disponibles près de chez toi</span>
+      <h1 class="strip-title hero-anim d2">Trouve l'objet qu'il te manque</h1>
+      <form class="searchbar compact hero-anim d3" onsubmit="return false" role="search" aria-label="Rechercher dans les annonces">
+        <div class="sb-field">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <label class="sr-only" for="q-search">Que cherches-tu ?</label>
+          <input id="q-search" type="search" placeholder="Perceuse, tente, téléviseur…">
+        </div>
+        <div class="sb-field">
+          <label class="sr-only" for="cat-search">Catégorie</label>
+          <select id="cat-search">
+            <option>Catégorie</option><option>Bricolage</option><option>Électronique</option><option>Sport</option><option>Maison</option><option>Jardin</option><option>Événement</option><option>Auto</option><option>Enfants</option>
+          </select>
+        </div>
+        <div class="sb-field">
+          <label class="sr-only" for="ville-search">Ville</label>
+          <select id="ville-search">
+            <option>Ville</option><option>Casablanca</option><option>Rabat</option><option>Marrakech</option><option>Fès</option><option>Tanger</option><option>Agadir</option>
+          </select>
+        </div>
+        <button class="btn btn-amber" type="button" id="btn-search-filter">Rechercher</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="container search-layout section" style="padding-top:3rem">
+    <!-- FILTRES -->
+    <aside class="filters reveal" aria-label="Filtres de recherche">
+      <div class="filters-head">
+        <h2>Filtres</h2>
+        <button class="link-reset" type="button" id="btn-reset">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 1 2.6 6.1"/><path d="M3 6.5V12h5.5"/></svg>
+          Réinitialiser
+        </button>
+      </div>
+
+      <fieldset class="f-group">
+        <legend>Catégorie</legend>
+        <label class="f-check"><input type="checkbox" checked> <span>Bricolage</span> <em>312</em></label>
+        <label class="f-check"><input type="checkbox"> <span>Électronique</span> <em>248</em></label>
+        <label class="f-check"><input type="checkbox"> <span>Sport</span> <em>196</em></label>
+        <label class="f-check"><input type="checkbox"> <span>Maison</span> <em>421</em></label>
+        <label class="f-check"><input type="checkbox"> <span>Événement</span> <em>97</em></label>
+        <label class="f-check"><input type="checkbox"> <span>Enfants</span> <em>129</em></label>
+      </fieldset>
+
+      <fieldset class="f-group">
+        <legend>Ville</legend>
+        <label class="f-radio"><input type="radio" name="ville" checked> <span>Toutes les villes</span></label>
+        <label class="f-radio"><input type="radio" name="ville"> <span>Casablanca</span></label>
+        <label class="f-radio"><input type="radio" name="ville"> <span>Rabat</span></label>
+        <label class="f-radio"><input type="radio" name="ville"> <span>Marrakech</span></label>
+        <label class="f-radio"><input type="radio" name="ville"> <span>Fès</span></label>
+        <label class="f-radio"><input type="radio" name="ville"> <span>Tanger</span></label>
+      </fieldset>
+
+      <fieldset class="f-group">
+        <legend>Prix / jour</legend>
+        <div class="range-val"><span>0 DH</span><strong id="rangeOut">150 DH</strong></div>
+        <label class="sr-only" for="prix">Prix maximum par jour</label>
+        <input type="range" id="prix" min="0" max="300" step="10" value="150">
+      </fieldset>
+
+      <fieldset class="f-group">
+        <legend>Disponibilité</legend>
+        <div class="date-row">
+          <div><label for="d1">Du</label><input type="date" id="d1" value="2026-12-20"></div>
+          <div><label for="d2">Au</label><input type="date" id="d2" value="2026-12-24"></div>
+        </div>
+      </fieldset>
+
+      <div class="f-group f-toggle">
+        <label for="verif">Propriétaire vérifié</label>
+        <span class="switch">
+          <input type="checkbox" id="verif" role="switch">
+          <span class="slider" aria-hidden="true"></span>
+        </span>
+      </div>
+
+      <button class="btn btn-primary btn-block" type="button" id="btn-apply">Appliquer les filtres</button>
+    </aside>
+
+    <!-- RÉSULTATS -->
+    <div class="results">
+      <div class="results-head reveal">
+        <p><strong id="resultCount">128</strong> objets trouvés <span class="muted-inline">· Casablanca &amp; alentours</span></p>
+        <div class="sort-box">
+          <label for="sort">Trier par</label>
+          <select id="sort">
+            <option value="recent">Plus récent</option>
+            <option value="prix-up">Prix ↑</option>
+            <option value="prix-down">Prix ↓</option>
+            <option value="proche">Plus proche</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-obj grid-search reveal" id="grid-search"><article class="obj-card reveal" data-d="1" data-prix="45" data-ville="Casablanca">
+        <div class="obj-media">
+          <img src="assets/objet-perceuse.jpg" alt="Perceuse sans fil orange et grise sur fond clair">
+          <span class="pill">Disponible 20–24 déc.</span>
+          <button class="heart" type="button" aria-label="Ajouter la perceuse aux favoris" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Perceuse sans fil 18 V</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Casablanca · 2,4 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-1.jpg" alt=""><span>Yassine B.</span></span>
+            <span class="price">45 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="obj-card reveal" data-d="2" data-prix="80" data-ville="Rabat">
+        <div class="obj-media">
+          <img src="assets/objet-televiseur.jpg" alt="Téléviseur à écran noir sur pied, fond clair">
+          <span class="pill">Disponible 19–31 déc.</span>
+          <button class="heart" type="button" aria-label="Ajouter le téléviseur aux favoris" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Téléviseur 4K 55"</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Rabat · 5,1 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-2.jpg" alt=""><span>Hicham D.</span></span>
+            <span class="price">80 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="obj-card reveal" data-d="3" data-prix="120" data-ville="Marrakech">
+        <div class="obj-media">
+          <img src="assets/objet-appareil-photo.jpg" alt="Appareil photo reflex noir avec objectif sur fond clair">
+          <span class="pill">Disponible dès demain</span>
+          <button class="heart" type="button" aria-label="Ajouter le reflex aux favoris" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Reflex DSLR + 35 mm</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Marrakech · 1,2 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-3.jpg" alt=""><span>Sara M.</span></span>
+            <span class="price">120 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="obj-card reveal" data-d="4" data-prix="60" data-ville="Casablanca">
+        <div class="obj-media">
+          <img src="assets/objet-trottinette.jpg" alt="Trottinette électrique grise sur fond clair">
+          <span class="pill">Disponible 20–28 déc.</span>
+          <button class="heart" type="button" aria-label="Ajouter la trottinette aux favoris" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Trottinette électrique</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Casablanca · 3,7 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-1.jpg" alt=""><span>Imane H.</span></span>
+            <span class="price">60 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="obj-card reveal" data-d="1" data-prix="55" data-ville="Ouarzazate">
+        <div class="obj-media">
+          <img src="assets/objet-tente.jpg" alt="Tente de camping verte montée sur fond clair">
+          <span class="pill reserved">Réservée le 22/12</span>
+          <button class="heart" type="button" aria-label="Ajouter la tente aux favoris" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Tente de camping 4 places</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Ouarzazate · 8,0 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-2.jpg" alt=""><span>Fatima A.</span></span>
+            <span class="price">55 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="obj-card reveal" data-d="2" data-prix="70" data-ville="Fès">
+        <div class="obj-media">
+          <img src="assets/objet-machine-cafe.jpg" alt="Machine à café expresso en acier inoxydable sur fond clair">
+          <span class="pill">Disponible 21–30 déc.</span>
+          <button class="heart" type="button" aria-label="Ajouter la machine à café aux favoris" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Machine à café expresso</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Fès · 4,3 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-3.jpg" alt=""><span>Soufiane R.</span></span>
+            <span class="price">70 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="obj-card reveal" data-d="3" data-prix="35" data-ville="Tanger">
+        <div class="obj-media">
+          <img src="assets/objet-velo.jpg" alt="Vélo de ville turquoise sur fond clair">
+          <span class="pill">Disponible 18–27 déc.</span>
+          <button class="heart" type="button" aria-label="Ajouter le vélo aux favoris" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Vélo de ville 7 vitesses</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Tanger · 2,9 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-1.jpg" alt=""><span>Karim L.</span></span>
+            <span class="price">35 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="obj-card reveal" data-d="4" data-prix="25" data-ville="Agadir">
+        <div class="obj-media">
+          <img src="assets/objet-table-pliante.jpg" alt="Table pliante en bois clair sur fond clair">
+          <span class="pill">Disponible 20–26 déc.</span>
+          <button class="heart" type="button" aria-label="Ajouter la table aux favoris" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Table pliante 6 places</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Agadir · 6,5 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-2.jpg" alt=""><span>Nadia E.</span></span>
+            <span class="price">25 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="obj-card reveal" data-d="1" data-prix="50" data-ville="Casablanca">
+        <div class="obj-media">
+          <img src="assets/objet-outillage.jpg" alt="Coffret d'outils de bricolage ouvert sur fond clair">
+          <span class="pill">Disponible 19–29 déc.</span>
+          <button class="heart" type="button" aria-label="Ajouter le coffret d'outils aux favoris" aria-pressed="false"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20s-7.5-4.7-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.3-7.5 10-7.5 10z"/></svg></button>
+        </div>
+        <div class="obj-body">
+          <h3 class="obj-title">Coffret d'outils complet</h3>
+          <p class="obj-loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> Casablanca · 1,8 km</p>
+          <div class="obj-foot">
+            <span class="owner"><img src="assets/avatar-3.jpg" alt=""><span>Mehdi T.</span></span>
+            <span class="price">50 DH <small>/ jour</small></span>
+          </div>
+        </div>
+      </article></div>
+
+      <!-- ÉTAT VIDE -->
+      <div class="empty-state" id="emptyState" hidden>
+        <div class="empty-visual" aria-hidden="true">
+          <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/><path d="M8.2 11h5.6"/></svg>
+        </div>
+        <h3>Aucun objet ne correspond… pour l'instant</h3>
+        <p>Essaie d'élargir le prix, d'enlever une catégorie ou de changer de ville. Les nouveaux objets arrivent chaque jour — reviens demain, ou publie le tien en 2 minutes.</p>
+        <div class="empty-actions">
+          <button class="btn btn-primary" type="button" id="btn-clear-empty">Réinitialiser les filtres</button>
+          <button class="btn btn-outline" type="button">Publier mon objet</button>
+        </div>
+      </div>
+
+      <div class="load-more">
+        <button class="btn btn-outline" type="button">Charger 24 objets de plus</button>
+        <p class="load-note">Tu as vu 9 des 128 annonces</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================= PAGE : CONNEXION ======================== -->
+<section class="page" id="page-auth" data-page="auth">
+  <div class="auth-split">
+    <!-- volet gauche : manifeste -->
+    <aside class="auth-aside">
+      <div class="mesh" aria-hidden="true">
+        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+        <div class="mesh-grain"></div>
+      </div>
+      <div class="auth-aside-inner">
+        <span class="eyebrow-pill hero-anim d1">🤝 Rejoins la communauté</span>
+        <h2 class="hero-anim d2">Un objet inutilisé,<br>c'est de l'<span style="color:#FCD34D">argent</span> qui dort<br>et un voisin qui s'en passe.</h2>
+        <p class="hero-anim d3">Crée ton compte en moins de deux minutes : publie, prête, loue — et garde une trace de chaque remise.</p>
+
+        <ul class="benefits hero-anim d4">
+          <li>
+            <span class="b-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span><strong>Zéro paiement en ligne</strong> — tu règles directement avec le propriétaire.</span>
+          </li>
+          <li>
+            <span class="b-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span><strong>Remise documentée</strong> — check-list et photos partagées à chaque étape.</span>
+          </li>
+          <li>
+            <span class="b-ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+            <span><strong>Profil vérifié</strong> — téléphone, ville et note : la confiance se voit.</span>
+          </li>
+        </ul>
+
+        <figure class="quote hero-anim d5">
+          <blockquote>« J'ai prêté mon perceuse à mon voisin d'immeuble, il me l'a rendue le soir même avec une photo de l'état. Zéro stress. »</blockquote>
+          <figcaption>
+            <img src="assets/avatar-3.jpg" alt="Portrait de Salma B.">
+            <span><strong>Salma B.</strong><br><small>Casablanca · notée 4,9</small></span>
+          </figcaption>
+        </figure>
+      </div>
+    </aside>
+
+    <!-- volet droit : formulaire -->
+    <div class="auth-form-wrap">
+      <div class="auth-card">
+        <div class="auth-tabs" role="tablist" aria-label="Inscription ou connexion">
+          <button role="tab" id="tab-signup" aria-selected="true" aria-controls="panel-signup" class="on" type="button">Inscription</button>
+          <button role="tab" id="tab-login" aria-selected="false" aria-controls="panel-login" type="button">Connexion</button>
+          <span class="tab-glider" aria-hidden="true"></span>
+        </div>
+
+        <!-- INSCRIPTION -->
+        <form class="auth-panel on" id="panel-signup" role="tabpanel" aria-labelledby="tab-signup" onsubmit="return false">
+          <h1 class="auth-title">Créer mon compte</h1>
+          <p class="auth-sub">Gratuit, et tu ne partages rien tant que tu ne le veux pas.</p>
+
+          <div class="field">
+            <label for="nom">Nom complet</label>
+            <input id="nom" type="text" placeholder="Manal El-Abyad" autocomplete="name">
+            <small class="help">Comme il apparaîtra sur tes annonces.</small>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="mail-signup">E-mail</label>
+              <input id="mail-signup" type="email" placeholder="toi@exemple.ma" autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="tel">Téléphone <span class="opt">optionnel</span></label>
+              <input id="tel" type="tel" placeholder="+212 6 00 00 00 00" class="invalid" value="0612" aria-describedby="tel-err" aria-invalid="true">
+              <small class="err" id="tel-err">Numéro incomplet — format attendu&nbsp;: +212 6 XX XX XX XX.</small>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="mdp">Mot de passe</label>
+              <div class="pw-wrap">
+                <input id="mdp" type="password" placeholder="8 caractères minimum" autocomplete="new-password">
+                <button class="pw-toggle" type="button" data-target="mdp" aria-label="Afficher le mot de passe">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+                </button>
+              </div>
+              <small class="help">Au moins 8 caractères, une majuscule et un chiffre.</small>
+            </div>
+            <div class="field">
+              <label for="mdp2">Confirmation</label>
+              <div class="pw-wrap">
+                <input id="mdp2" type="password" placeholder="Retape le mot de passe" autocomplete="new-password">
+                <button class="pw-toggle" type="button" data-target="mdp2" aria-label="Afficher la confirmation">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ville-signup">Ville</label>
+            <select id="ville-signup">
+              <option>Choisis ta ville…</option><option>Casablanca</option><option>Rabat</option><option>Marrakech</option><option>Fès</option><option>Tanger</option><option>Agadir</option><option>Ouarzazate</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="button">Créer mon compte</button>
+
+          <div class="or"><span>ou continuer avec</span></div>
+          <div class="social-auth">
+            <button class="btn btn-outline" type="button">
+              <svg width="17" height="17" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.2.5 24 .5 14.6.5 6.5 5.9 2.6 13.7l7.8 6.1C12.3 13.7 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.9 7.2l7.6 5.9c4.4-4.1 7.1-10.2 7.1-17.6z"/><path fill="#FBBC05" d="M10.4 28.2c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.1 0 19.9 0 23.5s.9 7.4 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 47.5c6.2 0 11.5-2 15.4-5.6l-7.6-5.9c-2.1 1.4-4.8 2.3-7.8 2.3-6.4 0-11.7-4.2-13.6-10l-7.8 6.1C6.5 42.1 14.6 47.5 24 47.5z"/></svg>
+              Google
+            </button>
+            <button class="btn btn-outline" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.8c0-2.5 2-3.7 2.1-3.8-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.8zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.8-1.4z"/></svg>
+              Apple
+            </button>
+          </div>
+          <p class="fine">En t'inscrivant, tu acceptes les <a href="#">conditions d'utilisation</a> et la <a href="#">charte de remise</a>.</p>
+        </form>
+
+        <!-- CONNEXION -->
+        <form class="auth-panel" id="panel-login" role="tabpanel" aria-labelledby="tab-login" onsubmit="return false" hidden>
+          <h1 class="auth-title">Bon retour 👋</h1>
+          <p class="auth-sub">Deux demandes t'attendent sur ton tableau de bord.</p>
+
+          <div class="field">
+            <label for="mail-login">E-mail</label>
+            <input id="mail-login" type="email" placeholder="toi@exemple.ma" autocomplete="email">
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="mdp-login">Mot de passe</label>
+              <a href="#" class="link-mini">Mot de passe oublié ?</a>
+            </div>
+            <div class="pw-wrap">
+              <input id="mdp-login" type="password" placeholder="••••••••" autocomplete="current-password">
+              <button class="pw-toggle" type="button" data-target="mdp-login" aria-label="Afficher le mot de passe">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <label class="remember"><input type="checkbox" checked> <span>Se souvenir de moi</span></label>
+
+          <button class="btn btn-primary btn-block" type="button">Se connecter</button>
+
+          <div class="or"><span>ou continuer avec</span></div>
+          <div class="social-auth">
+            <button class="btn btn-outline" type="button">
+              <svg width="17" height="17" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.2.5 24 .5 14.6.5 6.5 5.9 2.6 13.7l7.8 6.1C12.3 13.7 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.9 7.2l7.6 5.9c4.4-4.1 7.1-10.2 7.1-17.6z"/><path fill="#FBBC05" d="M10.4 28.2c-.5-1.5-.8-3-.8-4.7s.3-3.2.8-4.7l-7.8-6.1C.9 16.1 0 19.9 0 23.5s.9 7.4 2.6 10.8l7.8-6.1z"/><path fill="#34A853" d="M24 47.5c6.2 0 11.5-2 15.4-5.6l-7.6-5.9c-2.1 1.4-4.8 2.3-7.8 2.3-6.4 0-11.7-4.2-13.6-10l-7.8 6.1C6.5 42.1 14.6 47.5 24 47.5z"/></svg>
+              Google
+            </button>
+            <button class="btn btn-outline" type="button">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.8c0-2.5 2-3.7 2.1-3.8-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.8zM14.2 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.5 2.8-1.4z"/></svg>
+              Apple
+            </button>
+          </div>
+          <p class="fine">Pas encore de compte ? <a href="#" data-auth-tab="signup">Inscris-toi en 2 minutes</a>.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========================== PAGE : PROFIL ========================= -->
+<section class="page" id="page-profile" data-page="profile">
+  <div class="profile-banner">
+    <div class="mesh" aria-hidden="true">
+      <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+      <div class="mesh-grain"></div>
+    </div>
+    <div class="container banner-inner">
+      <div class="profile-id">
+        <span class="avatar-ring"><span class="avatar-core">ME</span></span>
+        <div class="profile-meta">
+          <h1>Manal El-Abyad</h1>
+          <p class="p-mail">manal.elabyad@exemple.ma</p>
+          <div class="p-pills">
+            <span class="pill" style="background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35)">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+              Casablanca
+            </span>
+            <span class="pill" style="background:rgba(255,255,255,.14);color:rgba(255,255,255,.9)">Membre depuis décembre 2026</span>
+            <span class="pill" style="background:rgba(245,158,11,.92);color:#3B2405">Propriétaire vérifié</span>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-ghost" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>
+        Modifier le profil
+      </button>
+    </div>
+  </div>
+
+  <div class="container profile-layout">
+    <!-- stats -->
+    <div class="stats-row">
+      <div class="stat reveal" data-d="1"><span class="stat-num">3</span><span class="stat-lbl">annonces publiées</span></div>
+      <div class="stat reveal" data-d="2"><span class="stat-num">7</span><span class="stat-lbl">demandes reçues</span></div>
+      <div class="stat reveal" data-d="3"><span class="stat-num">4</span><span class="stat-lbl">locations terminées</span></div>
+      <div class="stat reveal" data-d="4"><span class="stat-num">4,8</span><span class="stat-lbl">note moyenne ★</span></div>
+    </div>
+
+    <div class="profile-grid">
+      <!-- colonne principale -->
+      <div class="panel reveal">
+        <div class="panel-tabs" role="tablist" aria-label="Espace personnel">
+          <button role="tab" class="on" id="ptab-ads" aria-selected="true" aria-controls="pp-ads" type="button">Annonces</button>
+          <button role="tab" id="ptab-in" aria-selected="false" aria-controls="pp-in" type="button">Demandes reçues <span class="tab-badge">7</span></button>
+          <button role="tab" id="ptab-out" aria-selected="false" aria-controls="pp-out" type="button">Demandes envoyées</button>
+        </div>
+
+        <!-- Annonces -->
+        <div class="panel-body on" id="pp-ads" role="tabpanel" aria-labelledby="ptab-ads">
+          <div class="mini-grid">
+            <article class="mini-card">
+              <img src="assets/objet-perceuse.jpg" alt="Perceuse sans fil 18 V">
+              <div class="mini-body">
+                <span class="pill pill-teal">Disponible</span>
+                <h3>Perceuse sans fil 18 V</h3>
+                <p>45 DH / jour · Casablanca</p>
+                <div class="mini-actions">
+                  <button class="btn btn-outline btn-sm" type="button">Modifier</button>
+                  <button class="btn btn-ghost-dark btn-sm" type="button">Supprimer</button>
+                </div>
+              </div>
+            </article>
+            <article class="mini-card">
+              <img src="assets/objet-tente.jpg" alt="Tente de camping 4 places">
+              <div class="mini-body">
+                <span class="pill pill-amber">Réservée le 22/12</span>
+                <h3>Tente de camping 4 places</h3>
+                <p>55 DH / jour · Ouarzazate</p>
+                <div class="mini-actions">
+                  <button class="btn btn-outline btn-sm" type="button">Modifier</button>
+                  <button class="btn btn-ghost-dark btn-sm" type="button">Supprimer</button>
+                </div>
+              </div>
+            </article>
+            <article class="mini-card">
+              <img src="assets/objet-table-pliante.jpg" alt="Table pliante 6 places">
+              <div class="mini-body">
+                <span class="pill pill-teal">Disponible</span>
+                <h3>Table pliante 6 places</h3>
+                <p>25 DH / jour · Agadir</p>
+                <div class="mini-actions">
+                  <button class="btn btn-outline btn-sm" type="button">Modifier</button>
+                  <button class="btn btn-ghost-dark btn-sm" type="button">Supprimer</button>
+                </div>
+              </div>
+            </article>
+            <button class="add-card" type="button">
+              <span class="add-plus" aria-hidden="true">+</span>
+              <span>Publier un objet</span>
+              <small>Gratuit · 2 min</small>
+            </button>
+          </div>
+        </div>
+
+        <!-- Demandes reçues -->
+        <div class="panel-body" id="pp-in" role="tabpanel" aria-labelledby="ptab-in" hidden>
+          <div class="req-list">
+            <div class="req-row">
+              <img class="req-obj" src="assets/objet-perceuse.jpg" alt="">
+              <div class="req-info">
+                <strong>Perceuse sans fil 18 V</strong>
+                <span>Avec <b>Yassine B.</b> · du 20 au 22 déc. 2026</span>
+              </div>
+              <span class="pill pill-amber">En attente</span>
+              <div class="req-actions">
+                <button class="btn btn-teal btn-sm" type="button">Accepter</button>
+                <button class="btn btn-outline btn-sm" type="button">Refuser</button>
+              </div>
+            </div>
+            <div class="req-row">
+              <img class="req-obj" src="assets/objet-table-pliante.jpg" alt="">
+              <div class="req-info">
+                <strong>Table pliante 6 places</strong>
+                <span>Avec <b>Nadia E.</b> · du 24 au 26 déc. 2026</span>
+              </div>
+              <span class="pill pill-teal">Acceptée</span>
+              <div class="req-actions">
+                <button class="btn btn-outline btn-sm" type="button">Voir la remise</button>
+              </div>
+            </div>
+            <div class="req-row">
+              <img class="req-obj" src="assets/objet-tente.jpg" alt="">
+              <div class="req-info">
+                <strong>Tente de camping 4 places</strong>
+                <span>Avec <b>Omar T.</b> · du 12 au 15 nov. 2026</span>
+              </div>
+              <span class="pill pill-indigo">Terminée</span>
+              <div class="req-actions">
+                <button class="btn btn-outline btn-sm" type="button">Noter</button>
+              </div>
+            </div>
+            <div class="req-row">
+              <img class="req-obj" src="assets/objet-velo.jpg" alt="">
+              <div class="req-info">
+                <strong>Vélo de ville</strong>
+                <span>Avec <b>Karim L.</b> · du 3 au 4 nov. 2026</span>
+              </div>
+              <span class="pill pill-rose">Refusée</span>
+              <div class="req-actions"><span class="muted-inline">Dates déjà prises</span></div>
+            </div>
+            <div class="req-row">
+              <img class="req-obj" src="assets/objet-machine-cafe.jpg" alt="">
+              <div class="req-info">
+                <strong>Machine à café expresso</strong>
+                <span>Avec <b>Soufiane R.</b> · en cours depuis le 15 déc.</span>
+              </div>
+              <span class="pill pill-litige"><span class="dot"></span>Litige ouvert</span>
+              <div class="req-actions">
+                <button class="btn btn-outline btn-sm" type="button">Répondre</button>
+              </div>
+            </div>
+            <div class="req-row">
+              <img class="req-obj" src="assets/objet-trottinette.jpg" alt="">
+              <div class="req-info">
+                <strong>Trottinette électrique</strong>
+                <span>Avec <b>Imane H.</b> · du 1 au 2 déc. 2026</span>
+              </div>
+              <span class="pill pill-slate">Annulée</span>
+              <div class="req-actions"><span class="muted-inline">Annulée par l'expéditeur</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Demandes envoyées -->
+        <div class="panel-body" id="pp-out" role="tabpanel" aria-labelledby="ptab-out" hidden>
+          <div class="req-list">
+            <div class="req-row">
+              <img class="req-obj" src="assets/objet-televiseur.jpg" alt="">
+              <div class="req-info">
+                <strong>Téléviseur 55" 4K</strong>
+                <span>Chez <b>Hamza H.</b> · du 23 au 25 déc. 2026</span>
+              </div>
+              <span class="pill pill-amber">En attente</span>
+              <div class="req-actions"><button class="btn btn-outline btn-sm" type="button">Annuler</button></div>
+            </div>
+            <div class="req-row">
+              <img class="req-obj" src="assets/objet-appareil-photo.jpg" alt="">
+              <div class="req-info">
+                <strong>Reflex DSLR + 35 mm</strong>
+                <span>Chez <b>Sara M.</b> · du 28 au 30 déc. 2026</span>
+              </div>
+              <span class="pill pill-teal">Acceptée</span>
+              <div class="req-actions"><button class="btn btn-outline btn-sm" type="button">Voir la remise</button></div>
+            </div>
+            <div class="req-row">
+              <img class="req-obj" src="assets/objet-velo.jpg" alt="">
+              <div class="req-info">
+                <strong>Vélo de ville</strong>
+                <span>Chez <b>Amine Z.</b> · du 5 au 6 déc. 2026</span>
+              </div>
+              <span class="pill pill-indigo">Terminée</span>
+              <div class="req-actions"><span class="muted-inline">Remise validée ✓</span></div>
+            </div>
+            <div class="req-row">
+              <img class="req-obj" src="assets/objet-tente.jpg" alt="">
+              <div class="req-info">
+                <strong>Tente de camping 4 places</strong>
+                <span>Chez <b>Fatima A.</b> · du 18 au 20 nov. 2026</span>
+              </div>
+              <span class="pill pill-slate">Annulée</span>
+              <div class="req-actions"><span class="muted-inline">Annulée par toi</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- colonne droite -->
+      <aside class="side-col">
+        <section class="card-side reveal" data-d="1">
+          <h3>
+            <span class="side-ico" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 7.9-7.5 9.5-4.3-1.6-7.5-5-7.5-9.5V6L12 3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></span>
+            Sécurité du compte
+          </h3>
+          <ul class="side-list">
+            <li><span>Mot de passe</span><strong>Haché · 4 déc. 2026</strong></li>
+            <li><span>Dernière connexion</span><strong>Aujourd'hui, 09:42</strong></li>
+            <li><span>2FA</span><strong class="off">Non activée</strong></li>
+          </ul>
+          <button class="btn btn-outline btn-block btn-sm" type="button">Gérer la sécurité</button>
+        </section>
+
+        <section class="card-side reveal" data-d="2">
+          <h3>
+            <span class="side-ico amber" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5l8.5 15h-17l8.5-15z"/><path d="M12 10v4M12 17h.01"/></svg></span>
+            Litiges
+          </h3>
+          <div class="side-empty">
+            <span class="side-empty-ico" aria-hidden="true">✓</span>
+            <p><strong>Aucun litige en cours</strong><br>Toutes tes locations se sont bien terminées. Continue comme ça.</p>
+          </div>
+          <button class="btn btn-outline btn-block btn-sm" type="button">Voir les litiges</button>
+        </section>
+      </aside>
+    </div>
+
+    <!-- formulaire modifier le profil -->
+    <section class="card-form reveal" aria-labelledby="titre-edit">
+      <div class="card-form-head">
+        <div>
+          <span class="eyebrow">Paramètres</span>
+          <h2 id="titre-edit">Modifier le profil</h2>
+        </div>
+        <span class="pill pill-slate">Dernière modif. · 2 déc. 2026</span>
+      </div>
+      <form class="edit-grid" onsubmit="return false">
+        <div class="field">
+          <label for="e-nom">Nom complet</label>
+          <input id="e-nom" type="text" value="Manal El-Abyad">
+        </div>
+        <div class="field">
+          <label for="e-mail">E-mail</label>
+          <input id="e-mail" type="email" value="manal.elabyad@exemple.ma">
+        </div>
+        <div class="field">
+          <label for="e-tel">Téléphone</label>
+          <input id="e-tel" type="tel" value="+212 6 61 44 08 12">
+        </div>
+        <div class="field">
+          <label for="e-ville">Ville</label>
+          <select id="e-ville"><option>Casablanca</option><option>Rabat</option><option>Marrakech</option></select>
+        </div>
+        <div class="field field-wide">
+          <label for="e-adr">Adresse de remise <span class="opt">visible seulement après acceptation</span></label>
+          <input id="e-adr" type="text" value="Rue Ibn Batota, Quartier Gauthier, Casablanca">
+        </div>
+        <div class="edit-actions">
+          <p class="help">Ces informations apparaissent sur tes annonces pour rassurer les locataires.</p>
+          <button class="btn btn-primary" type="button">Enregistrer les modifications</button>
+        </div>
+      </form>
+    </section>
+  </div>
+  <div style="height:3.5rem"></div>
+</section>
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="logo" data-nav="home">
+          <span class="logo-mark" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 2l-2 2m-7.6 7.6a5 5 0 1 1-7.1 7.1 5 5 0 0 1 7.1-7.1zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3"/></svg></span>
+          <span><span class="kri" style="color:#fff">Kri</span> <span class="liya">Liya</span></span>
+        </a>
+        <p>Loue et prête des objets près de chez toi, entre particuliers. Simple, humain, sans paiement en ligne.</p>
+        <form class="newsletter" onsubmit="return false">
+          <label for="nl" class="sr-only">Ton e-mail</label>
+          <input id="nl" type="email" placeholder="Ton e-mail…">
+          <button class="btn btn-amber btn-sm" type="submit">S'abonner</button>
+        </form>
+      </div>
+      <div class="foot-col">
+        <h4>Produit</h4>
+        <a href="#" data-nav="search">Rechercher</a>
+        <a href="#" data-nav="search">Publier un objet</a>
+        <a href="#" data-nav="home" data-scroll="steps">Comment ça marche</a>
+        <a href="#" data-nav="profile">Mon tableau de bord</a>
+      </div>
+      <div class="foot-col">
+        <h4>Découvrir</h4>
+        <a href="#" data-nav="search">Bricolage</a>
+        <a href="#" data-nav="search">Électronique</a>
+        <a href="#" data-nav="search">Sport &amp; loisirs</a>
+        <a href="#" data-nav="search">Événement</a>
+      </div>
+      <div class="foot-col">
+        <h4>Légal</h4>
+        <a href="#">Conditions d'utilisation</a>
+        <a href="#">Confidentialité</a>
+        <a href="#">Charte de remise</a>
+        <a href="#">Mentions légales</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="#">contact@kriliya.ma</a>
+        <a href="#">+212 6 12 34 56 78</a>
+        <a href="#">Casablanca, Maroc</a>
+        <a href="#">Aide &amp; FAQ</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span><strong style="color:#fff">Kri Liya</strong> — Projet de fin d'études · ISTA</span>
+      <div class="socials">
+        <a href="#" aria-label="Facebook"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H9v3h2v7h3v-7h3l1-3h-4V9c0-.6.4-1 1-1z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="X (Twitter)"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 3h3l-6.6 7.5L21.7 21h-6l-4.7-6-5.4 6H2.6l7-8L2.3 3h6.1l4.3 5.6L17.5 3zm-1 16h1.7L7.6 4.7H5.8L16.5 19z"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 8.5v12H3v-12h3.5zM4.7 3a2 2 0 1 1 0 4.1 2 2 0 0 1 0-4.1zM21 13.9v6.6h-3.5v-6.1c0-1.5-.5-2.5-1.9-2.5-1 0-1.6.7-1.9 1.4-.1.2-.1.6-.1.9v6.3H10v-12h3.5v1.7c.5-.8 1.4-1.9 3.4-1.9 2.5 0 4.1 1.6 4.1 5.2z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ====================== PAGE SWITCHER =========================== -->
+<nav class="switcher" aria-label="Changeur de page (démonstration)">
+  <button type="button" data-nav="home" class="on">Accueil</button>
+  <button type="button" data-nav="search">Annonces</button>
+  <button type="button" data-nav="auth">Connexion</button>
+  <button type="button" data-nav="profile">Profil</button>
+</nav>
+
+<script>
+/* ============ KRI LIYA — routage + interactions (vanilla JS) ============ */
+(function () {
+  "use strict";
+  var $ = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  /* ---------- Navigation entre les pages ---------- */
+  var nav = $("#nav");
+  var pages = $$(".page");
+  var darkPages = { home: true, search: true, profile: true, auth: false };
+  var current = "home";
+
+  function updateNav(y) {
+    y = y === undefined ? window.scrollY : y;
+    var scrolled = y > 40;
+    nav.classList.toggle("scrolled", scrolled || current === "auth");
+    nav.classList.toggle("on-dark", !!darkPages[current] && !scrolled);
+  }
+
+  function setActiveLinks(page) {
+    $$(".nav-links a").forEach(function (a) {
+      a.classList.toggle("active", a.getAttribute("data-nav") === page && !a.hasAttribute("data-scroll"));
+    });
+    $$(".switcher button").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-nav") === page);
+    });
+  }
+
+  function goTo(page, scrollTo) {
+    if (!document.querySelector('.page[data-page="' + page + '"]')) return;
+    current = page;
+    pages.forEach(function (p) { p.classList.toggle("active", p.getAttribute("data-page") === page); });
+    setActiveLinks(page);
+    closeMenu();
+    window.scrollTo({ top: 0, behavior: "auto" });
+    updateNav(0);
+    if (scrollTo) {
+      var t = document.getElementById(scrollTo);
+      if (t) { window.setTimeout(function () { t.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80); }
+    }
+    // relance des animations d'apparition de la page
+    window.requestAnimationFrame(function () {
+      $$(".page.active .reveal").forEach(function (el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight * 0.95) { el.classList.add("in"); }
+      });
+    });
+  }
+
+  document.addEventListener("click", function (e) {
+    var trigger = e.target.closest("[data-nav]");
+    if (!trigger) return;
+    e.preventDefault();
+    goTo(trigger.getAttribute("data-nav"), trigger.getAttribute("data-scroll"));
+  });
+
+  window.addEventListener("scroll", function () { updateNav(); }, { passive: true });
+  updateNav();
+
+  /* ---------- Menu mobile ---------- */
+  var menu = $("#mobileMenu"), scrim = $("#scrim"), burger = $("#burger");
+  function openMenu() { menu.classList.add("open"); scrim.classList.add("show"); burger.setAttribute("aria-expanded", "true"); }
+  function closeMenu() { menu.classList.remove("open"); scrim.classList.remove("show"); burger.setAttribute("aria-expanded", "false"); }
+  burger.addEventListener("click", openMenu);
+  $("#mmClose").addEventListener("click", closeMenu);
+  scrim.addEventListener("click", closeMenu);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+
+  /* ---------- Cœurs (favoris) ---------- */
+  document.addEventListener("click", function (e) {
+    var h = e.target.closest(".heart");
+    if (!h) return;
+    var on = h.classList.toggle("on");
+    h.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+
+  /* ---------- Pages : afficher / masquer ---------- */
+  var switcher = $(".switcher");
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest(".switcher button");
+    if (b) switcher.classList.add("raised");
+  });
+
+  /* ---------- Onglets Inscription / Connexion ---------- */
+  var tabsWrap = $(".auth-tabs");
+  function showAuthTab(which) {
+    var isLogin = which === "login";
+    tabsWrap.classList.toggle("to-login", isLogin);
+    $$(".auth-tabs button").forEach(function (t) {
+      var sel = t.id === (isLogin ? "tab-login" : "tab-signup");
+      t.classList.toggle("on", sel);
+      t.setAttribute("aria-selected", sel ? "true" : "false");
+    });
+    [["panel-signup", !isLogin], ["panel-login", isLogin]].forEach(function (pair) {
+      var p = document.getElementById(pair[0]);
+      p.hidden = !pair[1];
+      p.classList.toggle("on", pair[1]);
+    });
+  }
+  $("#tab-signup").addEventListener("click", function () { showAuthTab("signup"); });
+  $("#tab-login").addEventListener("click", function () { showAuthTab("login"); });
+  $$("[data-auth-tab]").forEach(function (a) {
+    a.addEventListener("click", function (e) { e.preventDefault(); showAuthTab(a.getAttribute("data-auth-tab")); });
+  });
+
+  /* ---------- Visibilité des mots de passe ---------- */
+  $$(".pw-toggle").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var input = document.getElementById(btn.getAttribute("data-target"));
+      if (!input) return;
+      var show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.setAttribute("aria-label", show ? "Masquer le mot de passe" : "Afficher le mot de passe");
+      btn.style.color = show ? "var(--indigo-600)" : "";
+    });
+  });
+
+  /* ---------- Onglets du profil ---------- */
+  var profileTabs = $$(".panel-tabs button");
+  profileTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      profileTabs.forEach(function (t) {
+        var sel = t === tab;
+        t.classList.toggle("on", sel);
+        t.setAttribute("aria-selected", sel ? "true" : "false");
+        var body = document.getElementById(t.getAttribute("aria-controls"));
+        if (body) { body.hidden = !sel; body.classList.toggle("on", sel); }
+      });
+    });
+  });
+
+  /* ---------- Filtres de la page Annonces ---------- */
+  var grid = $("#grid-search");
+  var cards = $$(".obj-card", grid);
+  var countEl = $("#resultCount");
+  var empty = $("#emptyState");
+  var loadMore = $(".load-more");
+  var range = $("#prix"), rangeOut = $("#rangeOut");
+  var qInput = $("#q-search");
+
+  function normalized(s) {
+    return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function applyFilters() {
+    var maxPrix = range ? parseInt(range.value, 10) : 300;
+    var q = normalized(qInput ? qInput.value : "");
+    var villeChecked = document.querySelector('input[name="ville"]:checked');
+    var ville = villeChecked && villeChecked.parentElement ? villeChecked.parentElement.textContent.trim() : "";
+    if (ville === "Toutes les villes") ville = "";
+    var visible = 0;
+
+    cards.forEach(function (c) {
+      var prix = parseInt(c.getAttribute("data-prix"), 10);
+      var okPrix = prix <= maxPrix;
+      var okVille = !ville || c.getAttribute("data-ville") === ville;
+      var okQ = !q || normalized(c.querySelector(".obj-title").textContent).indexOf(q) !== -1;
+      var show = okPrix && okVille && okQ;
+      c.hidden = !show;
+      if (show) visible++;
+    });
+
+    if (countEl) countEl.textContent = (visible === cards.length && !q) ? "128" : String(visible);
+    if (empty) empty.hidden = visible !== 0;
+    if (grid) grid.hidden = visible === 0;
+    if (loadMore) loadMore.hidden = visible === 0;
+  }
+
+  if (range) range.addEventListener("input", function () {
+    rangeOut.textContent = range.value + " DH";
+    applyFilters();
+  });
+  if (qInput) qInput.addEventListener("input", applyFilters);
+  var btnSearch = $("#btn-search-filter");
+  if (btnSearch) btnSearch.addEventListener("click", applyFilters);
+  $$('input[name="ville"]').forEach(function (r) { r.addEventListener("change", applyFilters); });
+
+  function resetFilters() {
+    if (range) { range.value = 150; rangeOut.textContent = "150 DH"; }
+    if (qInput) qInput.value = "";
+    var all = document.querySelector('input[name="ville"][value], input[name="ville"]');
+    if (all) all.checked = true;
+    $$('.f-check input').forEach(function (cb, i) { cb.checked = i === 0; });
+    applyFilters();
+  }
+  var btnReset = $("#btn-reset"); if (btnReset) btnReset.addEventListener("click", resetFilters);
+  var btnClear = $("#btn-clear-empty"); if (btnClear) btnClear.addEventListener("click", resetFilters);
+  var btnApply = $("#btn-apply"); if (btnApply) btnApply.addEventListener("click", applyFilters);
+
+  /* ---------- Tri ---------- */
+  var sortSel = $("#sort");
+  if (sortSel) sortSel.addEventListener("change", function () {
+    var mode = sortSel.value;
+    var sorted = cards.slice();
+    if (mode === "prix-up") sorted.sort(function (a, b) { return a.dataset.prix - b.dataset.prix; });
+    else if (mode === "prix-down") sorted.sort(function (a, b) { return b.dataset.prix - a.dataset.prix; });
+    else if (mode === "proche") {
+      sorted.sort(function (a, b) {
+        var da = parseFloat((a.querySelector(".obj-loc").textContent.match(/([\d,]+)\s*km/) || [0, "0"])[1].replace(",", "."));
+        var db = parseFloat((b.querySelector(".obj-loc").textContent.match(/([\d,]+)\s*km/) || [0, "0"])[1].replace(",", "."));
+        return da - db;
+      });
+    } else sorted = cards.slice();
+    sorted.forEach(function (c) { grid.appendChild(c); });
+    if (empty) grid.appendChild(empty);
+    if (loadMore) grid.parentNode.appendChild(loadMore);
+  });
+
+  /* ---------- Apparition au défilement ---------- */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var revealEls = $$(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- Petit état initial ---------- */
+  applyFilters();
+})();
+</script>
+</body>
+</html>
