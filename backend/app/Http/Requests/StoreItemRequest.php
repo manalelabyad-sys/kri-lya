@@ -32,7 +32,7 @@ class StoreItemRequest extends FormRequest
             'category_id' => ['required', 'exists:categories,id'],
 
             // Photos : une ou plusieurs, format et taille vérifiés
-            'photos' => ['array', 'min:1', 'max:5'],
+            'photos' => ['required', 'array', 'min:1', 'max:5'],
             'photos.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
 
             // Période de disponibilité (RG3 : fin >= début)

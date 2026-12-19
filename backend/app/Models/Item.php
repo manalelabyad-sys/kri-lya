@@ -25,6 +25,20 @@ class Item extends Model
 
     public const STATUSES = ['draft', 'published', 'suspended'];
 
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'photos' => 'array',
+            'accessories' => 'array',
+            'price_per_day' => 'decimal:2',
+            'available_from' => 'date',
+            'available_to' => 'date',
+        ];
+    }
+
     /** @return BelongsTo<User, $this> */
     public function owner(): BelongsTo
     {

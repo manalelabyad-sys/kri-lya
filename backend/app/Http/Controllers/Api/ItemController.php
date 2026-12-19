@@ -40,8 +40,16 @@ class ItemController extends Controller
             default => $query->orderByDesc('created_at'),
         };
 
+        $page = $query->paginate(12)->withQueryString();
+
         return response()->json([
-            'items' => $query->paginate(12)->withQueryString(),
+            'items' => $page->items(),
+            'meta' => [
+                'current_page' => $page->currentPage(),
+                'last_page' => $page->lastPage(),
+                'per_page' => $page->perPage(),
+                'total' => $page->total(),
+            ],
         ]);
     }
 
