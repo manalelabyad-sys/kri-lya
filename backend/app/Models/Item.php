@@ -15,7 +15,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
  *       (appliqué côté serveur dans ItemController et par la policy).
  */
 #[Fillable([
-    'owner_id', 'category_id', 'name', 'description', 'price_per_day', 'city',
+    'owner_id', 'category_id', 'name', 'description', 'price_per_day', 'deposit_amount', 'city',
     'address', 'photos', 'available_from', 'available_to', 'conditions',
     'apparent_state', 'accessories', 'serial_number', 'status',
 ])]

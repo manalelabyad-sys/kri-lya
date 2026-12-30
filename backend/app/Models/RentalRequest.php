@@ -93,6 +93,24 @@ class RentalRequest extends Model
         return $this->belongsTo(User::class, 'owner_id');
     }
 
+    /** @return \Illuminate\Database\Eloquent\Relations\HasMany<HandoverRecord, $this> */
+    public function handovers(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(HandoverRecord::class);
+    }
+
+    /** @return \Illuminate\Database\Eloquent\Relations\HasMany<Dispute, $this> */
+    public function disputes(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(Dispute::class);
+    }
+
+    /** @return \Illuminate\Database\Eloquent\Relations\HasMany<AuditLog, $this> */
+    public function auditLogs(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(AuditLog::class, 'subject_id')->where('subject_type', 'RentalRequest');
+    }
+
     /**
      * RG4 – une réservation confirmée (Acceptée) bloque la période.
      * Chevauchement : [startA, endA] ∩ [startB, endB] ≠ ∅.

@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreRentalRequestRequest;
+use App\Models\AuditLog;
+use App\Models\HandoverRecord;
 use App\Models\Item;
 use App\Models\RentalRequest;
 use Carbon\Carbon;
@@ -136,7 +138,9 @@ class RentalRequestController extends Controller
             'accepted_at' => now(),
         ]);
 
-        // RG7 : la modification de statut est journalisée (Sprint 4 – audit_logs).
+        AuditLog::record($request->user()->id, 'request.accepted', 'RentalRequest', $rental->id,
+            ['from' => RentalRequest::STATUS_PENDING, 'to' => RentalRequest::STATUS_ACCEPTED], $request->ip());
+
         return response()->json([
             'request' => $this->present($rental->refresh()),
             'message' => 'Demande acceptée.',
@@ -161,6 +165,9 @@ class RentalRequestController extends Controller
             'owner_note' => $data['owner_note'] ?? null,
         ]);
 
+        AuditLog::record($request->user()->id, 'request.refused', 'RentalRequest', $rental->id,
+            ['from' => RentalRequest::STATUS_PENDING, 'to' => RentalRequest::STATUS_REFUSED], $request->ip());
+
         return response()->json([
             'request' => $this->present($rental->refresh()),
             'message' => 'Demande refusée.',
@@ -172,7 +179,11 @@ class RentalRequestController extends Controller
     {
         abort_unless($request->user()->can('cancel', $rental), 403);
 
+        $from = $rental->status;
         $rental->update(['status' => RentalRequest::STATUS_CANCELLED]);
+
+        AuditLog::record($request->user()->id, 'request.cancelled', 'RentalRequest', $rental->id,
+            ['from' => $from, 'to' => RentalRequest::STATUS_CANCELLED], $request->ip());
 
         return response()->json([
             'request' => $this->present($rental->refresh()),
@@ -182,16 +193,32 @@ class RentalRequestController extends Controller
 
     /**
      * Clôture de la location (US9).
+     *
      * RG6 : impossible tant qu'une contestation est ouverte.
+     * Sprint 4 : le RETOUR doit être documenté et confirmé par les
+     * deux parties — sinon aucune clôture (preuve partagée exigée).
      */
     public function complete(Request $request, RentalRequest $rental): JsonResponse
     {
         abort_unless($request->user()->can('complete', $rental), 403);
 
+        $return = $rental->handovers()
+            ->where('type', HandoverRecord::TYPE_RETURN)
+            ->whereNotNull('confirmed_at')
+            ->first();
+
+        if ($return === null) {
+            $error = 'Clôture impossible : le retour n\'a pas encore été documenté et confirmé par les deux parties.';
+            return response()->json(['message' => $error], 422);
+        }
+
         $rental->update([
             'status' => RentalRequest::STATUS_COMPLETED,
             'completed_at' => now(),
         ]);
+
+        AuditLog::record($request->user()->id, 'request.completed', 'RentalRequest', $rental->id,
+            ['from' => RentalRequest::STATUS_ACCEPTED, 'to' => RentalRequest::STATUS_COMPLETED], $request->ip());
 
         return response()->json([
             'request' => $this->present($rental->refresh()),
